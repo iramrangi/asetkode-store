@@ -2492,11 +2492,22 @@ function launchCheckoutGateway(order) {
 
   const isMailto = effectiveUrl.startsWith('mailto:');
   if (extLink) {
-    extLink.href = isMailto ? buildGmailComposeUrl(effectiveUrl) : (isHttpPayLink ? effectiveUrl : 'https://asetkode.blogspot.com/');
-    extLink.textContent = isMailto ? 'Buka di Gmail Web ↗' : (isHttpPayLink ? 'Buka Halaman Pembayaran Penuh ↗' : 'Konfirmasi QRIS via Gmail / Blogger ↗');
+    const qrisHelpHref = `mailto:${SITE_CONFIG.orderEmail}?subject=${encodeURIComponent('Bantuan Order QRIS: ' + order.title)}`;
+    extLink.href = isMailto ? buildGmailComposeUrl(effectiveUrl) : (isHttpPayLink ? effectiveUrl : qrisHelpHref);
+    extLink.textContent = isMailto ? 'Buka di Gmail Web ↗' : (isHttpPayLink ? 'Buka Halaman Pembayaran Penuh ↗' : 'Bantuan Order via Email ↗');
   }
 
   if (iframe) {
+    if (!window._ddevCheckoutMsgBound) {
+      window._ddevCheckoutMsgBound = true;
+      window.addEventListener('message', (ev) => {
+        const frameEl = document.getElementById('checkoutIframe');
+        const pEl = document.getElementById('checkoutModalPrice');
+        if (frameEl && pEl && ev.source === frameEl.contentWindow && ev.data && ev.data.type === 'ddev-qris-price' && ev.data.priceText) {
+          pEl.textContent = String(ev.data.priceText);
+        }
+      });
+    }
     if (isMailto) {
       iframe.removeAttribute('src');
       iframe.srcdoc = buildEmailOrderHTML({ ...order, paymentUrl: effectiveUrl });
@@ -2574,7 +2585,7 @@ function buildEmailOrderHTML(order) {
     </div>
     <div class="note">Format pesan &amp; subjek order sudah terisi otomatis.</div>
   </div>
-  <script src="${esc(new URL(resolveStoreAssetUrl('checkout-frame.js?v=20261205a'), (typeof window !== 'undefined' && window.location ? window.location.href : 'https://asetkode-store.pages.dev/')).href)}"></script>
+  <script src="${esc(new URL(resolveStoreAssetUrl('checkout-frame.js?v=20261205b'), (typeof window !== 'undefined' && window.location ? window.location.href : 'https://asetkode-store.pages.dev/')).href)}"></script>
 </body></html>`;
 }
 
@@ -2589,7 +2600,7 @@ function buildBuiltInPaymentGatewayHTML(order) {
   const gmailHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(SITE_CONFIG.orderEmail)}&su=${encodeURIComponent(subj)}&body=${encodeURIComponent(baseBody + 'Mohon kirimkan file .ZIP ke email ini. Terima kasih!')}`;
   const baseOrigin = (typeof window !== 'undefined' && window.location ? window.location.href : 'https://asetkode-store.pages.dev/');
   const qrisAbsUrl = new URL(resolveStoreAssetUrl('qris-ddev-studio.jpg'), baseOrigin).href;
-  const frameJsUrl = new URL(resolveStoreAssetUrl('checkout-frame.js?v=20261205a'), baseOrigin).href;
+  const frameJsUrl = new URL(resolveStoreAssetUrl('checkout-frame.js?v=20261205b'), baseOrigin).href;
   const gasUrl = String(SITE_CONFIG.gasWebAppUrl || '').trim();
   const basePriceNum = parsePriceNum(order.price);
   const orderItems = Array.isArray(order.items) && order.items.length
@@ -2612,28 +2623,29 @@ function buildBuiltInPaymentGatewayHTML(order) {
       <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
       <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
-        body { background: #fafafa; color: #09090b; padding: 20px; }
-        .card { max-width: 480px; margin: 0 auto; background: #fff; border: 1px solid #e4e4e7; border-radius: 16px; padding: 22px; box-shadow: 0 10px 25px rgba(0,0,0,0.06); text-align: center; }
-        .badge { display: inline-block; background: #dcfce7; color: #166534; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 99px; margin-bottom: 10px; font-family: 'JetBrains Mono', monospace; }
-        .title { font-size: 15.5px; font-weight: 800; margin-bottom: 4px; }
-        .price { font-size: 22px; font-weight: 800; color: #059669; margin-bottom: 14px; font-family: 'JetBrains Mono', monospace; }
-        .qris-box { display: inline-block; border: 1px solid #d4d4d8; border-radius: 12px; padding: 10px; background: #fff; margin-bottom: 12px; }
-        .qris-box img { max-width: 220px; width: 100%; height: auto; display: block; border-radius: 6px; }
+        body { background: #fafafa; color: #09090b; padding: 12px; }
+        .card { max-width: 480px; margin: 0 auto; background: #fff; border: 1px solid #e4e4e7; border-radius: 16px; padding: 16px 18px; box-shadow: 0 10px 25px rgba(0,0,0,0.06); text-align: center; }
+        .badge { display: inline-block; background: #dcfce7; color: #166534; font-size: 10.5px; font-weight: 800; padding: 3px 9px; border-radius: 99px; margin-bottom: 8px; font-family: 'JetBrains Mono', monospace; }
+        .title { font-size: 14.5px; font-weight: 800; margin-bottom: 3px; }
+        .price { font-size: 20px; font-weight: 800; color: #059669; margin-bottom: 10px; font-family: 'JetBrains Mono', monospace; }
+        .qris-box { display: inline-block; border: 1px solid #d4d4d8; border-radius: 10px; padding: 6px; background: #fff; margin-bottom: 6px; }
+        .qris-box img { max-width: 168px; max-height: 225px; width: auto; height: auto; display: block; border-radius: 6px; }
+        .qris-merchant { font-size: 11px; color: #3f3f46; background: #f4f4f5; border: 1px solid #e4e4e7; border-radius: 8px; padding: 5px 8px; margin-bottom: 9px; line-height: 1.4; }
         input { width: 100%; padding: 10px 13px; border: 1px solid #d4d4d8; border-radius: 9px; font-size: 13.5px; margin-bottom: 10px; outline: none; }
         input:focus { border-color: #1d4ed8; }
-        .btn { display: block; width: 100%; background: #1d4ed8; color: #fff; text-decoration: none; border: none; padding: 12px; border-radius: 9px; font-size: 13.5px; font-weight: 800; cursor: pointer; margin-bottom: 8px; }
+        .btn { display: block; width: 100%; background: #1d4ed8; color: #fff; text-decoration: none; border: none; padding: 11px 12px; border-radius: 9px; font-size: 13.5px; font-weight: 800; cursor: pointer; margin-bottom: 7px; }
         .btn-dark { background: #09090b; }
         .btn-sec { display: block; width: 100%; background: #fff; color: #09090b; text-decoration: none; border: 1px solid #cbd5e1; padding: 10px; border-radius: 9px; font-size: 13px; font-weight: 700; margin-bottom: 10px; cursor: pointer; }
-        .note { font-size: 12px; color: #52525b; background: #f4f4f5; padding: 10px; border-radius: 9px; line-height: 1.5; }
-        .alert { font-size: 12px; color: #92400e; background: #fef3c7; border: 1px solid #fde68a; padding: 9px 11px; border-radius: 9px; margin-bottom: 12px; display: none; text-align: left; }
+        .note { font-size: 11.5px; color: #52525b; background: #f4f4f5; padding: 8px 10px; border-radius: 9px; line-height: 1.45; }
+        .alert { font-size: 11.5px; color: #92400e; background: #fef3c7; border: 1px solid #fde68a; padding: 8px 10px; border-radius: 9px; margin-bottom: 8px; display: none; text-align: left; }
         .dl-btn { display: block; width: 100%; background: #059669; color: #fff; padding: 11px; border-radius: 9px; text-decoration: none; font-weight: 800; font-size: 13.5px; margin-bottom: 8px; }
-        .exact-box { background: #ecfdf5; border: 1.5px solid #6ee7b7; border-radius: 12px; padding: 12px; margin-bottom: 12px; display: none; }
-        .exact-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; font-size: 11px; font-weight: 700; color: #065f46; }
+        .exact-box { background: #ecfdf5; border: 1.5px solid #6ee7b7; border-radius: 10px; padding: 9px 11px; margin-bottom: 8px; display: none; }
+        .exact-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; font-size: 10.5px; font-weight: 700; color: #065f46; }
         .exact-row { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
-        .exact-amt { font-size: 24px; font-weight: 800; color: #047857; font-family: 'JetBrains Mono', monospace; }
-        .copy-amt-btn { background: #047857; color: #fff; border: none; padding: 5px 10px; border-radius: 7px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
-        .exact-sub { font-size: 11.5px; color: #065f46; margin-top: 5px; }
-        .wait-pill { font-size: 12px; color: #1e40af; background: #eff6ff; border: 1px solid #bfdbfe; padding: 10px 12px; border-radius: 10px; line-height: 1.5; margin-bottom: 10px; display: none; text-align: left; }
+        .exact-amt { font-size: 22px; font-weight: 800; color: #047857; font-family: 'JetBrains Mono', monospace; }
+        .copy-amt-btn { background: #047857; color: #fff; border: none; padding: 4px 9px; border-radius: 7px; font-size: 11px; font-weight: 700; cursor: pointer; }
+        .exact-sub { font-size: 11px; color: #065f46; margin-top: 3px; }
+        .wait-pill { font-size: 11.5px; color: #1e40af; background: #eff6ff; border: 1px solid #bfdbfe; padding: 8px 10px; border-radius: 9px; line-height: 1.45; margin-bottom: 7px; display: none; text-align: left; }
         .btn-green { background: #059669; }
       </style>
     </head>
@@ -2676,7 +2688,10 @@ function buildBuiltInPaymentGatewayHTML(order) {
           </div>
           <div id="qrisReasonAlert" class="alert"></div>
           <div class="qris-box">
-            <img src="${esc(qrisAbsUrl)}" alt="QRIS Ddev Kit" width="240" height="240" />
+            <img src="${esc(qrisAbsUrl)}" alt="QRIS Resmi Ddev Kit — Ddev Studio, Service" width="168" height="225" />
+          </div>
+          <div class="qris-merchant">
+            Merchant QRIS resmi <strong>Ddev Kit</strong>: <strong>Ddev Studio, Service</strong> &bull; NMID <code>ID1026643644580</code>
           </div>
           <div id="qrisWebConfirmWrap" style="display:none;">
             <button type="button" id="qrisConfirmPaidBtn" class="btn btn-green">✓ Saya Sudah Bayar QRIS</button>
@@ -2688,7 +2703,7 @@ function buildBuiltInPaymentGatewayHTML(order) {
             <a class="btn-sec" href="${esc(mailHref)}">Buka Aplikasi Email Lain</a>
           </div>
           <div class="note">
-            Scan QRIS di atas melalui DANA, GoPay, OVO, ShopeePay, atau m-Banking sesuai nominal tagihan. File <code>.ZIP</code> muncul otomatis di sini &amp; terkirim ke email Anda setelah terverifikasi.
+            Scan via DANA, GoPay, OVO, ShopeePay, atau m-Banking tepat <strong>sampai 3 digit terakhir</strong>. Verifikasi &plusmn;5&ndash;15 menit (08.00&ndash;22.00 WIB); link <code>.ZIP</code> tetap otomatis dikirim ke email Anda meski halaman ditutup.
           </div>
         </div>
 

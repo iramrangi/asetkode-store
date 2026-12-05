@@ -125,8 +125,14 @@
         if (exactBox) exactBox.style.display = 'block';
         var ordBadge = document.getElementById('qrisOrderBadge');
         if (ordBadge) ordBadge.textContent = 'Order: ' + activeOrderId;
+        var amtStr = formatRupiah(opts.exactAmount);
         var amtEl = document.getElementById('qrisExactPrice');
-        if (amtEl) amtEl.textContent = formatRupiah(opts.exactAmount);
+        if (amtEl) amtEl.textContent = amtStr;
+        try {
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage({ type: 'ddev-qris-price', priceText: amtStr }, '*');
+          }
+        } catch (err) {}
         var copyBtn = document.getElementById('copyExactAmtBtn');
         if (copyBtn) copyBtn.setAttribute('data-copy-amt', String(opts.exactAmount));
         var brk = document.getElementById('qrisBreakdown');
@@ -177,7 +183,7 @@
             if (res && res.ok) {
               confirmPaidBtn.textContent = '✓ Konfirmasi Terkirim';
               if (waitBox) {
-                waitBox.textContent = 'Konfirmasi masuk! Sedang mengecek mutasi setiap 5 detik... Begitu disetujui admin, tombol unduh .ZIP langsung muncul di sini & terkirim ke email Anda.';
+                waitBox.textContent = 'Konfirmasi masuk! Sedang mengecek status tiap 5 detik (verifikasi ±5–15 menit di 08.00–22.00 WIB). Link .ZIP tetap otomatis dikirim ke email Anda meski halaman ditutup.';
                 waitBox.style.display = 'block';
               }
               startStatusPolling(activeOrderId, activeStatusToken);
