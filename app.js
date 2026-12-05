@@ -2574,7 +2574,7 @@ function buildEmailOrderHTML(order) {
     </div>
     <div class="note">Format pesan &amp; subjek order sudah terisi otomatis.</div>
   </div>
-  <script src="${esc(new URL(resolveStoreAssetUrl('checkout-frame.js?v=20261126a'), (typeof window !== 'undefined' && window.location ? window.location.href : 'https://asetkode-store.pages.dev/')).href)}"></script>
+  <script src="${esc(new URL(resolveStoreAssetUrl('checkout-frame.js?v=20261205a'), (typeof window !== 'undefined' && window.location ? window.location.href : 'https://asetkode-store.pages.dev/')).href)}"></script>
 </body></html>`;
 }
 
@@ -2589,7 +2589,7 @@ function buildBuiltInPaymentGatewayHTML(order) {
   const gmailHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(SITE_CONFIG.orderEmail)}&su=${encodeURIComponent(subj)}&body=${encodeURIComponent(baseBody + 'Mohon kirimkan file .ZIP ke email ini. Terima kasih!')}`;
   const baseOrigin = (typeof window !== 'undefined' && window.location ? window.location.href : 'https://asetkode-store.pages.dev/');
   const qrisAbsUrl = new URL(resolveStoreAssetUrl('qris-ddev-studio.jpg'), baseOrigin).href;
-  const frameJsUrl = new URL(resolveStoreAssetUrl('checkout-frame.js?v=20261126a'), baseOrigin).href;
+  const frameJsUrl = new URL(resolveStoreAssetUrl('checkout-frame.js?v=20261205a'), baseOrigin).href;
   const gasUrl = String(SITE_CONFIG.gasWebAppUrl || '').trim();
   const basePriceNum = parsePriceNum(order.price);
   const orderItems = Array.isArray(order.items) && order.items.length
@@ -2627,22 +2627,28 @@ function buildBuiltInPaymentGatewayHTML(order) {
         .note { font-size: 12px; color: #52525b; background: #f4f4f5; padding: 10px; border-radius: 9px; line-height: 1.5; }
         .alert { font-size: 12px; color: #92400e; background: #fef3c7; border: 1px solid #fde68a; padding: 9px 11px; border-radius: 9px; margin-bottom: 12px; display: none; text-align: left; }
         .dl-btn { display: block; width: 100%; background: #059669; color: #fff; padding: 11px; border-radius: 9px; text-decoration: none; font-weight: 800; font-size: 13.5px; margin-bottom: 8px; }
+        .exact-box { background: #ecfdf5; border: 1.5px solid #6ee7b7; border-radius: 12px; padding: 12px; margin-bottom: 12px; display: none; }
+        .exact-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; font-size: 11px; font-weight: 700; color: #065f46; }
+        .exact-row { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+        .exact-amt { font-size: 24px; font-weight: 800; color: #047857; font-family: 'JetBrains Mono', monospace; }
+        .copy-amt-btn { background: #047857; color: #fff; border: none; padding: 5px 10px; border-radius: 7px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+        .exact-sub { font-size: 11.5px; color: #065f46; margin-top: 5px; }
+        .wait-pill { font-size: 12px; color: #1e40af; background: #eff6ff; border: 1px solid #bfdbfe; padding: 10px 12px; border-radius: 10px; line-height: 1.5; margin-bottom: 10px; display: none; text-align: left; }
+        .btn-green { background: #059669; }
       </style>
     </head>
     <body>
       <div class="card">
         <div id="stepMayarForm">
-          <span class="badge">CHECKOUT INDONESIA • MAYAR / QRIS</span>
+          <span class="badge">CHECKOUT INDONESIA • QRIS / MAYAR</span>
           <div class="title">${esc(order.title)}</div>
           <div class="price">${esc(order.price)}</div>
           <form id="mayarInitForm">
             <input type="text" id="custName" aria-label="Nama Lengkap" autocomplete="name" placeholder="Nama Lengkap Anda" required />
             <input type="email" id="custEmail" aria-label="Email aktif penerima file ZIP" autocomplete="email" inputmode="email" placeholder="Email aktif penerima file (.ZIP)" required />
-            <input type="tel" id="custPhone" aria-label="Nomor WhatsApp" autocomplete="tel" inputmode="tel" placeholder="No. WhatsApp (opsional)" />
-            <button type="submit" class="btn" id="mayarCreateBtn">Lanjut Pembayaran Instan →</button>
+            <button type="submit" class="btn" id="mayarCreateBtn">Lanjut Pembayaran QRIS / Instan →</button>
           </form>
-          <button type="button" class="btn-sec" id="showQrisDirectBtn">Atau Bayar Langsung via Scan QRIS</button>
-          <div class="note">File <code>.ZIP</code> + panduan instalasi langsung dikirim ke email Anda setelah pembayaran berhasil.</div>
+          <div class="note">Pembayaran 100% lewat web. File <code>.ZIP</code> + panduan instalasi langsung dikirim ke email Anda &amp; tampil di halaman ini.</div>
         </div>
 
         <div id="stepMayarWait" style="display:none;">
@@ -2656,16 +2662,33 @@ function buildBuiltInPaymentGatewayHTML(order) {
         <div id="stepQrisFallback" style="display:none;">
           <span class="badge">PEMBAYARAN QRIS • SEMUA BANK &amp; E-WALLET</span>
           <div class="title">${esc(order.title)}</div>
-          <div class="price">${esc(order.price)}</div>
+          <div id="qrisDefaultPrice" class="price">${esc(order.price)}</div>
+          <div id="qrisExactBox" class="exact-box">
+            <div class="exact-top">
+              <span id="qrisOrderBadge">Order ID: -</span>
+              <span>KODE UNIK OTOMATIS</span>
+            </div>
+            <div class="exact-row">
+              <span id="qrisExactPrice" class="exact-amt">${esc(order.price)}</span>
+              <button type="button" id="copyExactAmtBtn" class="copy-amt-btn" data-copy-amt="">Salin Nominal</button>
+            </div>
+            <div id="qrisBreakdown" class="exact-sub">Bayar persis sampai 3 digit terakhir agar mudah terverifikasi.</div>
+          </div>
           <div id="qrisReasonAlert" class="alert"></div>
           <div class="qris-box">
             <img src="${esc(qrisAbsUrl)}" alt="QRIS Ddev Kit" width="240" height="240" />
           </div>
-          <input type="email" id="buyerEmail" aria-label="Email penerima file ZIP" autocomplete="email" inputmode="email" placeholder="Masukkan Email penerima file (.ZIP) Anda" />
-          <a id="qrisGmailBtn" class="btn btn-dark" href="${esc(gmailHref)}" target="_blank" rel="noopener">Sudah Scan Bayar? Konfirmasi via Gmail ↗</a>
-          <a class="btn-sec" href="${esc(mailHref)}">Buka Aplikasi Email Lain</a>
+          <div id="qrisWebConfirmWrap" style="display:none;">
+            <button type="button" id="qrisConfirmPaidBtn" class="btn btn-green">✓ Saya Sudah Bayar QRIS</button>
+            <div id="qrisWaitBox" class="wait-pill"></div>
+          </div>
+          <div id="qrisEmailFallbackWrap">
+            <input type="email" id="buyerEmail" aria-label="Email penerima file ZIP" autocomplete="email" inputmode="email" placeholder="Masukkan Email penerima file (.ZIP) Anda" />
+            <a id="qrisGmailBtn" class="btn btn-dark" href="${esc(gmailHref)}" target="_blank" rel="noopener">Sudah Scan Bayar? Konfirmasi via Gmail ↗</a>
+            <a class="btn-sec" href="${esc(mailHref)}">Buka Aplikasi Email Lain</a>
+          </div>
           <div class="note">
-            Scan QRIS di atas melalui DANA, GoPay, OVO, ShopeePay, atau m-Banking sebesar <strong>${esc(order.price)}</strong>, lalu klik konfirmasi di atas agar paket <code>.ZIP</code> dikirim ke email Anda.
+            Scan QRIS di atas melalui DANA, GoPay, OVO, ShopeePay, atau m-Banking sesuai nominal tagihan. File <code>.ZIP</code> muncul otomatis di sini &amp; terkirim ke email Anda setelah terverifikasi.
           </div>
         </div>
 
