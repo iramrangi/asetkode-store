@@ -15,7 +15,7 @@ const SITE_CONFIG = {
   paymentMode: 'mayar', // otomatis membuka link Mayar bila tersedia di data-payment-url, atau fallback email jika masih mailto:
   bloggerOrigin: 'https://asetkode.blogspot.com',
   onlyReadyProducts: true, // true = hanya tampilkan produk yang sudah punya paket .ZIP & demo siap kirim
-  readyIds: ['prod-1', 'prod-2', 'prod-3', 'prod-4', 'prod-5', 'prod-6', 'prod-7', 'prod-8', 'prod-9', 'prod-10', 'prod-11', 'prod-12', 'prod-13', 'prod-14', 'prod-15', 'prod-16', 'prod-17', 'prod-18', 'prod-19', 'prod-20', 'prod-21', 'prod-22', 'prod-23', 'prod-24', 'prod-25', 'prod-26'],
+  readyIds: ['prod-1', 'prod-2', 'prod-3', 'prod-4', 'prod-5', 'prod-6', 'prod-7', 'prod-8', 'prod-9', 'prod-10', 'prod-11', 'prod-12', 'prod-13', 'prod-14', 'prod-15', 'prod-16', 'prod-17', 'prod-18', 'prod-19', 'prod-20', 'prod-21', 'prod-22', 'prod-23', 'prod-24', 'prod-25', 'prod-26', 'prod-27'],
   usdStoreUrl: 'https://polar.sh/ddev-studio',
   gasWebAppUrl: 'https://script.google.com/macros/s/AKfycbyOP0ljBzNyNmHFR9V3S7nwusTeIHFvpH2iQ0VfZMT8yauk2wJ_vJY5ApIGYwF5Dp_5/exec'
 };
@@ -1287,6 +1287,49 @@ const FALLBACK_PRODUCTS = [
       "MySQL database.sql Schema + PHPUnit Feature Tests + 1-Click Windows Launcher.",
       "Bilingual Setup Guide (EN + ID) & Commercial License."
     ]
+  },
+  {
+    "id": "prod-27",
+    "title": "Aplikasi Manajemen Kost, Kontrakan & Properti Sewa (Ddev KostPro v1.0)",
+    "titleEn": "Boarding House & Rental Property Management Web App (Ddev KostPro)",
+    "categories": [
+      "Web App",
+      "JavaScript",
+      "Source Code"
+    ],
+    "price": "Rp 89.000",
+    "oldPrice": "Rp 199.000",
+    "priceUsd": "$15",
+    "oldPriceUsd": "$29",
+    "usdPaymentUrl": "https://buy.polar.sh/polar_cl_iMGvuvgVLCwNJ1w3N8MUektgZXpJjtsecCoFf4DynQE",
+    "paymentUrl": "#checkout-mayar",
+    "demoUrl": "demo/kost/",
+    "postUrl": "https://asetkode.blogspot.com/",
+    "version": "v1.0 (Zero-Config Offline + Excel .xls)",
+    "stack": "HTML5 + CSS3 + Vanilla JS (Offline-First Zero-Config + Multi-Sheet Excel)",
+    "license": "Personal & Komersial",
+    "openMode": "modal",
+    "demoType": "live_frame",
+    "thumbnailUrl": "demo/kost/screenshot.webp",
+    "summary": "Aplikasi manajemen kost, kontrakan, dan properti sewa 100% offline-ready tanpa server rumit (Zero-Config). Dilengkapi denah unit kamar (Terisi/Kosong/Telat/Perbaikan), alur Check-In & Check-Out penghitung pengembalian deposit, generator tagihan massal + kalkulator meteran listrik (kWh) & air (m3), kwitansi PDF bertanda verifikasi VRF-, buku kas pengeluaran & ekspor Excel multi-sheet, PIN Admin, serta Portal Cek Tagihan Penghuni Read-Only.",
+    "summaryEn": "100% offline-ready Zero-Config HTML/CSS/JS boarding house and rental property management app featuring interactive room grid, Check-In & Check-Out security deposit refund calculator, one-click monthly billing with electric (kWh) & water (m3) meter tracking, printable VRF-verified receipts, cashbook & multi-sheet Excel export, Admin PIN security gate, and read-only Tenant Self-Check Portal.",
+    "features": [
+      "Zero-Config 100% Offline: Klik 2x Buka_Aplikasi_Kost.bat langsung jalan di browser tanpa install XAMPP/MySQL.",
+      "Denah & CRUD Kamar + Check-In/Out otomatis menghitung sisa pengembalian atau kekurangan deposit.",
+      "Tagihan Massal 1-Klik & Kalkulator Meteran Listrik (kWh) / Air (m3) anti-nilai minus + denda keterlambatan.",
+      "Kwitansi A4/A5 (@media print) bertanda VRF-, Ekspor CSV UTF-8 BOM & Workbook Excel Multi-Sheet (.xls), PIN Admin, serta Portal Cek Tagihan Penghuni."
+    ],
+    "featuresEn": [
+      "100% Offline Zero-Config Web App: double-click index.html / .bat launcher with zero server setup & full EN/ID UI + Dark Mode.",
+      "Interactive Room Floorplan + Check-In / Check-Out flow with automated unpaid bill & damage deposit deduction.",
+      "1-Click Monthly Billing Generator & Utility Meter Calculator (kWh electricity + m3 water) with negative-usage guards.",
+      "Printable VRF-verified Receipts, UTF-8 BOM CSV & Multi-Sheet Excel (.xls) Export, Admin PIN Lock, & Read-Only Tenant Portal."
+    ],
+    "deliverablesEn": [
+      "100% Unencrypted Source Code (HTML5, CSS3, Vanilla JS) + 1-Click Desktop Launcher.",
+      "Multi-Sheet Excel Workbook Exporter & JSON Backup/Restore System.",
+      "Bilingual Setup Guide (EN + ID) & Unlimited Commercial Property/Client License."
+    ]
   }
 ];
 
@@ -1753,7 +1796,7 @@ window.goToCatalogPage = function (pageNum) {
   if (kat) kat.scrollIntoView({ behavior: 'smooth', block: 'start' });
 };
 
-const FEATURED_CAROUSEL_IDS = ['prod-26', 'prod-25', 'prod-1', 'prod-4', 'prod-19', 'prod-18', 'prod-20', 'prod-16', 'prod-24', 'prod-6'];
+const FEATURED_CAROUSEL_IDS = ['prod-27', 'prod-26', 'prod-25', 'prod-1', 'prod-4', 'prod-19', 'prod-18', 'prod-20', 'prod-16', 'prod-24'];
 let spotlightPicks = [];
 let spotlightActiveIdx = 0;
 

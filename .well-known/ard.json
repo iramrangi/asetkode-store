@@ -25,7 +25,7 @@
       "displayName": "Ddev Kit Product & Demo Sitemap",
       "type": "application/xml",
       "url": "https://asetkode-store.pages.dev/sitemap.xml",
-      "description": "Complete canonical sitemap covering Indonesian, English, MIT Free, and 26 interactive demo endpoints.",
+      "description": "Complete canonical sitemap covering Indonesian, English, MIT Free, and 27 interactive demo endpoints.",
       "representativeQueries": [
         "List all interactive live demo URLs on Ddev Kit",
         "Find bilingual storefront URLs"
