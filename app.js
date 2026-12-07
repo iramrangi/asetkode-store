@@ -15,7 +15,7 @@ const SITE_CONFIG = {
   paymentMode: 'mayar', // otomatis membuka link Mayar bila tersedia di data-payment-url, atau fallback email jika masih mailto:
   bloggerOrigin: 'https://asetkode.blogspot.com',
   onlyReadyProducts: true, // true = hanya tampilkan produk yang sudah punya paket .ZIP & demo siap kirim
-  readyIds: ['prod-1', 'prod-2', 'prod-3', 'prod-4', 'prod-5', 'prod-6', 'prod-7', 'prod-8', 'prod-9', 'prod-10', 'prod-11', 'prod-12', 'prod-13', 'prod-14', 'prod-15', 'prod-16', 'prod-17', 'prod-18', 'prod-19', 'prod-20', 'prod-21', 'prod-22', 'prod-23', 'prod-24', 'prod-25', 'prod-26', 'prod-27'],
+  readyIds: ['prod-1', 'prod-2', 'prod-3', 'prod-4', 'prod-5', 'prod-6', 'prod-7', 'prod-8', 'prod-9', 'prod-10', 'prod-11', 'prod-12', 'prod-13', 'prod-14', 'prod-15', 'prod-16', 'prod-17', 'prod-18', 'prod-19', 'prod-20', 'prod-21', 'prod-22', 'prod-23', 'prod-24', 'prod-25', 'prod-26', 'prod-27', 'prod-28'],
   usdStoreUrl: 'https://polar.sh/ddev-studio',
   gasWebAppUrl: 'https://script.google.com/macros/s/AKfycbyOP0ljBzNyNmHFR9V3S7nwusTeIHFvpH2iQ0VfZMT8yauk2wJ_vJY5ApIGYwF5Dp_5/exec'
 };
@@ -1330,6 +1330,49 @@ const FALLBACK_PRODUCTS = [
       "Multi-Sheet Excel Workbook Exporter & JSON Backup/Restore System.",
       "Bilingual Setup Guide (EN + ID) & Unlimited Commercial Property/Client License."
     ]
+  },
+  {
+    "id": "prod-28",
+    "title": "Aplikasi Kasir Resto, Manajemen Meja & Kitchen Display (Ddev RestoPOS v1.0)",
+    "titleEn": "Restaurant POS, Table & Kitchen Display App (Ddev RestoPOS)",
+    "categories": [
+      "Web App",
+      "JavaScript",
+      "Source Code"
+    ],
+    "price": "Rp 99.000",
+    "oldPrice": "Rp 229.000",
+    "priceUsd": "$15",
+    "oldPriceUsd": "$29",
+    "usdPaymentUrl": "https://buy.polar.sh/polar_cl_6DIkTIXsVF7gbwhpjNA0OmG3Lb2moDcWgYeK61B5SVc",
+    "paymentUrl": "#checkout-mayar",
+    "demoUrl": "demo/resto/",
+    "postUrl": "https://asetkode.blogspot.com/",
+    "version": "v1.0 (Zero-Config POS + KDS + Excel .xls)",
+    "stack": "HTML5 + CSS3 + Vanilla JS (Offline POS + Kitchen Display + Thermal Print)",
+    "license": "Personal & Komersial",
+    "openMode": "modal",
+    "demoType": "live_frame",
+    "thumbnailUrl": "demo/resto/screenshot.webp",
+    "summary": "Aplikasi kasir restoran & kafe lengkap 100% offline-ready (Zero-Config). Mendukung mode Dine-In (Open Bill Meja), Takeaway & Ojol, denah & pindah meja, Kartu QR Menu Self-Order pelanggan, Layar Dapur KDS (Stasiun Dapur & Bar), Split Bill bagi rata, cetak struk thermal 58mm/80mm bertanda verifikasi VRF-, laporan shift, ekspor Excel multi-sheet, serta PIN Keamanan Admin.",
+    "summaryEn": "100% offline-ready Zero-Config Restaurant & Cafe POS featuring Dine-In Open Bills, Takeaway & Delivery modes, interactive Table Floorplan with Table Move & QR Self-Order Menu, station-filtered Kitchen Display (KDS), Split Bill, 58mm/80mm VRF-verified thermal receipts, Shift Close reports, Multi-Sheet Excel export, & Admin PIN anti-fraud protection.",
+    "features": [
+      "POS F&B Lengkap: Dine-In Open Bill Meja, Takeaway & Ojol + catatan dapur per item + stok habis (86).",
+      "Denah Meja, Pindah Meja, & Mode Menu QR Pelanggan (?table=M-01&mode=menu) otomatis terkunci tanpa akses admin.",
+      "Layar Dapur (KDS) real-time: pisah Stasiun Dapur Makanan & Bar Minuman (Antrean -> Dimasak -> Siap).",
+      "Anti-Fraud Kasir & Keuangan: Split Bill, Struk Thermal 58/80mm bertanda VRF-, Workbook Excel (.xls), & PIN Admin wajib untuk void item dapur."
+    ],
+    "featuresEn": [
+      "Complete F&B POS: Dine-In Open Table Bills, Takeaway & Delivery + per-item kitchen notes & 86 out-of-stock guards.",
+      "Table Floorplan, Move Table & Read-Only Guest QR Self-Order Menu (?table=M-01&mode=menu) locked cleanly from admin actions.",
+      "Real-Time Kitchen Display (KDS): separate Kitchen Food & Bar stations with Queue -> Cooking -> Ready stage flow.",
+      "Cashier Anti-Fraud & Reporting: Split Bill, 58/80mm VRF- Thermal Receipts, Multi-Sheet Excel (.xls), & Admin PIN lock for sent-item voids."
+    ],
+    "deliverablesEn": [
+      "100% Unencrypted Source Code (HTML5, CSS3, Vanilla JS) + 1-Click Windows Launcher.",
+      "Shift Close Print Report + CSV UTF-8 BOM & Multi-Sheet Excel (.xls) Exporter.",
+      "Bilingual Setup Guide (EN + ID) & Unlimited Commercial Cafe/Client License."
+    ]
   }
 ];
 
@@ -1796,7 +1839,7 @@ window.goToCatalogPage = function (pageNum) {
   if (kat) kat.scrollIntoView({ behavior: 'smooth', block: 'start' });
 };
 
-const FEATURED_CAROUSEL_IDS = ['prod-27', 'prod-26', 'prod-25', 'prod-1', 'prod-4', 'prod-19', 'prod-18', 'prod-20', 'prod-16', 'prod-24'];
+const FEATURED_CAROUSEL_IDS = ['prod-28', 'prod-27', 'prod-26', 'prod-25', 'prod-1', 'prod-4', 'prod-19', 'prod-18', 'prod-20', 'prod-16'];
 let spotlightPicks = [];
 let spotlightActiveIdx = 0;
 
