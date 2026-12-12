@@ -3068,7 +3068,8 @@ function applyStorefrontLocaleUI() {
   const co2 = document.getElementById('coStat2');
   const co3 = document.getElementById('coStat3');
   const coFreeLink = document.getElementById('coStatFreeLink');
-  if (openPill) openPill.textContent = isEn ? 'OFFICIAL CATALOG • 26 PRO APPS' : 'KATALOG RESMI • 26 APLIKASI PRO';
+  const appCount = (STORE_CONFIG.readyIds && STORE_CONFIG.readyIds.length) || 28;
+  if (openPill) openPill.textContent = isEn ? ('OFFICIAL CATALOG • ' + appCount + ' PRO APPS') : ('KATALOG RESMI • ' + appCount + ' APLIKASI PRO');
   if (co1) co1.textContent = isEn ? 'Ready-to-Run Apps' : 'Aplikasi Siap Pakai';
   if (coP) coP.textContent = isEn ? '$7+ USD' : 'Rp 39rb+';
   if (co2) co2.textContent = isEn ? 'One-Time License' : 'Sekali Bayar Selamanya';
