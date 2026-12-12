@@ -191,11 +191,11 @@
   function render() {
     document.documentElement.lang = isEn ? 'en' : 'id';
     document.getElementById('langLabel').textContent = isEn ? 'EN' : 'ID';
-    document.getElementById('navHome').textContent = isEn ? 'Pro Catalog (26)' : 'Katalog Pro (26)';
+    document.getElementById('navHome').textContent = isEn ? 'Pro Catalog (28)' : 'Katalog Pro (28)';
     document.getElementById('navHome').href = isEn ? '../en/' : '../';
     const mobPro = document.getElementById('mobileProLink');
     if (mobPro) {
-      mobPro.textContent = isEn ? '← Pro (26)' : '← Toko (26)';
+      mobPro.textContent = isEn ? '← Pro (28)' : '← Toko (28)';
       mobPro.href = isEn ? '../en/' : '../';
     }
     document.getElementById('heroPill').textContent = isEn ? '12 FREE PRODUCTS • MIT OPEN SOURCE' : '12 PRODUK GRATIS • MIT OPEN SOURCE';
@@ -206,7 +206,7 @@
       ? 'No dummy stubs — all 12 products (including full HTML Landing Page & Blogger XML v3 Theme) run in browser with zero login and free MIT source download.'
       : 'Bukan program dummy — seluruh 12 karya di bawah (termasuk Template Website & Tema Blogger XML v3) berjalan penuh di browser tanpa login dan bebas diunduh kode sumbernya (MIT).';
     document.getElementById('heroCta1').textContent = isEn ? 'Explore 12 Free Products' : 'Jelajahi 12 Produk Gratis';
-    document.getElementById('heroCta2').textContent = isEn ? 'Browse 26 Pro Products →' : 'Lihat 26 Produk Flagship Pro →';
+    document.getElementById('heroCta2').textContent = isEn ? 'Browse 28 Pro Products →' : 'Lihat 28 Produk Flagship Pro →';
     document.getElementById('heroCta2').href = isEn ? '../en/' : '../';
     document.getElementById('tabAll').textContent = isEn ? 'All (12)' : 'Semua (12)';
     document.getElementById('tabTpl').textContent = isEn ? 'Web & Blogger (2)' : 'Web & Blogger (2)';
@@ -216,8 +216,8 @@
     document.getElementById('freeSearch').placeholder = isEn ? 'Search free products...' : 'Cari produk gratis...';
     document.getElementById('bannerTitle').textContent = isEn ? 'Need Full Production Business Software?' : 'Butuh Sistem Siap Bisnis Skala Penuh?';
     document.getElementById('bannerSub').textContent = isEn
-      ? 'If these 12 open-source products help your workflow, explore 26 unlocked Ddev Kit commercial source codes (Travel Booking, POS Cashier, HRIS Laravel, Invoicing, & Blogger Themes).'
-      : 'Jika 12 koleksi open source gratis di atas bermanfaat untuk Anda, lihat juga 26 aplikasi bisnis & source code lengkap Ddev Kit (Web Travel, Kasir POS Excel, HRIS Laravel, E-Commerce, Antrian, dan Tema Blogger).';
+      ? 'If these 12 open-source products help your workflow, explore 28 unlocked Ddev Kit commercial source codes (RestoPOS, KostPro, Travel Booking, POS Cashier, HRIS Laravel, & Blogger Themes).'
+      : 'Jika 12 koleksi open source gratis di atas bermanfaat untuk Anda, lihat juga 28 aplikasi bisnis & source code lengkap Ddev Kit (RestoPOS, KostPro, Web Travel, Kasir POS Excel, HRIS Laravel, dan Tema Blogger).';
     document.getElementById('bannerBtn').textContent = isEn ? 'Open Full Ddev Kit Catalog →' : 'Buka Katalog Lengkap Ddev Kit →';
     document.getElementById('bannerBtn').href = isEn ? '../en/' : '../';
 

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ddev Kit (@ddev_kit) — Link Bio, Live Demo &amp; Source Code Aplikasi Usaha</title>
+  <meta name="description" content="Akses cepat Live Demo KostPro, RestoPOS, Kasir POS Live Excel, 12 Tools Gratis MIT, dan katalog 28 source code Ddev Kit." />
+  <link rel="canonical" href="https://asetkode-store.pages.dev/bio/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Ddev Kit (@ddev_kit) — Live Demo &amp; Source Code Aplikasi Usaha" />
+  <meta property="og:description" content="Coba Live Demo langsung di browser tanpa login, pakai 12 tools gratis MIT, atau checkout instan via QRIS &amp; Gumroad." />
+  <meta property="og:url" content="https://asetkode-store.pages.dev/bio/" />
+  <meta property="og:image" content="https://asetkode-store.pages.dev/demo/resto/screenshot.png" />
+  <link rel="icon" type="image/png" href="../favicon.png" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <style>
+    .bio-shell { max-width: 680px; margin: 0 auto; padding: 24px 16px 48px; }
+    .bio-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+    .bio-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text-primary); }
+    .bio-brand-mark { width: 44px; height: 44px; border-radius: 12px; background: var(--accent); color: #fff; display: grid; place-items: center; font-weight: 800; font-family: 'JetBrains Mono', monospace; font-size: 0.95rem; flex-shrink: 0; }
+    .bio-brand-title { font-size: 1.05rem; font-weight: 800; letter-spacing: -0.02em; }
+    .bio-brand-sub { font-size: 0.78rem; color: var(--text-secondary); font-family: 'JetBrains Mono', monospace; }
+    .bio-hero { background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 18px; padding: 20px; margin-bottom: 18px; }
+    .bio-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; font-family: 'JetBrains Mono', monospace; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; margin-bottom: 10px; }
+    html[data-theme="dark"] .bio-pill { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border-color: rgba(52, 211, 153, 0.35); }
+    .bio-h1 { font-size: clamp(1.32rem, 4.2vw, 1.68rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.24; margin-bottom: 8px; }
+    .bio-lead { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.55; }
+    .bio-sec-title { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-secondary); font-family: 'JetBrains Mono', monospace; margin: 22px 0 10px; }
+    .bio-stack { display: grid; gap: 12px; }
+    .bio-card { background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 16px; padding: 14px; display: grid; grid-template-columns: 112px 1fr; gap: 14px; align-items: center; transition: border-color .16s ease, transform .16s ease; }
+    .bio-card:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+    .bio-thumb { width: 112px; height: 70px; border-radius: 10px; object-fit: cover; border: 1px solid var(--border-color); display: block; background: var(--bg-elevated); }
+    .bio-card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+    .bio-card-title { font-size: 0.95rem; font-weight: 800; letter-spacing: -0.02em; color: var(--text-primary); }
+    .bio-price { font-size: 0.82rem; font-weight: 800; font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; color: #047857; }
+    html[data-theme="dark"] .bio-price { color: #34d399; }
+    .bio-card-desc { font-size: 0.8rem; color: var(--text-secondary); line-height: 1.45; margin-bottom: 10px; }
+    .bio-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .bio-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; padding: 7px 12px; border-radius: 10px; font-size: 0.78rem; font-weight: 700; text-decoration: none; border: 1px solid var(--border-strong); color: var(--text-primary); background: var(--bg-elevated); transition: opacity .15s ease; }
+    .bio-btn:hover { opacity: 0.9; }
+    .bio-btn-primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+    .bio-link-list { display: grid; gap: 10px; }
+    .bio-row-link { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 12px 16px; border-radius: 14px; background: var(--bg-surface); border: 1px solid var(--border-color); text-decoration: none; color: var(--text-primary); font-weight: 700; font-size: 0.9rem; transition: border-color .15s ease, transform .15s ease; }
+    .bio-row-link:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .bio-row-sub { display: block; font-size: 0.76rem; font-weight: 500; color: var(--text-secondary); margin-top: 2px; }
+    .bio-tag { font-size: 0.7rem; font-family: 'JetBrains Mono', monospace; font-weight: 700; padding: 4px 8px; border-radius: 8px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
+    html[data-theme="dark"] .bio-tag { color: #93c5fd; }
+    .bio-foot { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border-color); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 0.78rem; color: var(--text-secondary); }
+    .bio-foot a { color: var(--text-secondary); font-weight: 600; text-decoration: none; }
+    @media (max-width: 520px) {
+      .bio-card { grid-template-columns: 1fr; }
+      .bio-thumb { width: 100%; height: 150px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="bio-shell">
+    <header class="bio-top">
+      <a href="../" class="bio-brand">
+        <span class="bio-brand-mark" aria-hidden="true">DK</span>
+        <span>
+          <span class="bio-brand-title" style="display:block;">Ddev Kit</span>
+          <span class="bio-brand-sub" style="display:block;">@ddev_kit &bull; 28 Apps + 12 Free MIT</span>
+        </span>
+      </a>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button type="button" class="icon-btn" id="bioLangBtn" aria-label="Switch language ID / EN" style="padding:0 11px;font-weight:800;min-height:38px;">ID</button>
+        <button type="button" class="icon-btn theme-toggle-btn" id="bioThemeBtn" aria-label="Toggle Dark / Light Mode" style="min-height:38px;min-width:38px;">
+          <svg class="theme-icon-moon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="18" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="theme-icon-sun" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="18" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" x2="5.64" y1="4.22" y2="5.64"/><line x1="18.36" x2="19.78" y1="18.36" y2="19.78"/><line x1="1" x2="3" y1="12" y2="12"/><line x1="21" x2="23" y1="12" y2="12"/><line x1="4.22" x2="5.64" y1="19.78" y2="18.36"/><line x1="18.36" x2="19.78" y1="5.64" y2="4.22"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="bio-hero">
+      <div class="bio-pill" id="bioPill">LIVE DEMO BROWSER &bull; BAYAR 1X SELAMANYA</div>
+      <h1 class="bio-h1" id="bioTitle">Coba Langsung Aplikasinya Sebelum Beli</h1>
+      <p class="bio-lead" id="bioLead">Semua produk 100% open source tanpa enkripsi, tanpa langganan bulanan, &amp; langsung jalan di browser.</p>
+    </section>
+
+    <h2 class="bio-sec-title" id="bioSecReels">Demo Video Reels &amp; Unggulan</h2>
+    <div class="bio-stack">
+      <article class="bio-card">
+        <img src="../demo/kost/thumb-480.webp" alt="Preview Ddev KostPro" width="480" height="300" class="bio-thumb" />
+        <div>
+          <div class="bio-card-head">
+            <h3 class="bio-card-title">Ddev KostPro v1.0 — Manajemen Kost</h3>
+            <span class="bio-price" data-id-price="Rp 89.000" data-en-price="$15 USD">Rp 89.000</span>
+          </div>
+          <p class="bio-card-desc" data-id-copy="Denah kamar, tagihan WA 1 klik, kuitansi PDF, &amp; buku kas." data-en-copy="Room floorplan, 1-click WA billing, PDF receipts &amp; cashflow.">Denah kamar, tagihan WA 1 klik, kuitansi PDF, &amp; buku kas.</p>
+          <div class="bio-actions">
+            <a href="../demo/kost/" class="bio-btn bio-btn-primary" data-demo-link="kost">▶ Live Demo</a>
+            <a href="../?product=prod-27" class="bio-btn" data-qris-link="prod-27" data-id-cta="Beli QRIS" data-en-cta="Polar Card">Beli QRIS</a>
+            <a href="https://dekamayoo.gumroad.com/l/xnialb" target="_blank" rel="noopener" class="bio-btn">Gumroad ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="bio-card">
+        <img src="../demo/resto/thumb-480.webp" alt="Preview Ddev RestoPOS" width="480" height="300" class="bio-thumb" />
+        <div>
+          <div class="bio-card-head">
+            <h3 class="bio-card-title">Ddev RestoPOS v1.0 — Kasir &amp; KDS Dapur</h3>
+            <span class="bio-price" data-id-price="Rp 99.000" data-en-price="$15 USD">Rp 99.000</span>
+          </div>
+          <p class="bio-card-desc" data-id-copy="Denah meja, Split Bill, Layar Dapur KDS, Menu QR, &amp; struk 58/80mm." data-en-copy="Table floorplan, Split Bill, Kitchen Display (KDS), QR menu &amp; thermal print.">Denah meja, Split Bill, Layar Dapur KDS, Menu QR, &amp; struk 58/80mm.</p>
+          <div class="bio-actions">
+            <a href="../demo/resto/" class="bio-btn bio-btn-primary" data-demo-link="resto">▶ Live Demo</a>
+            <a href="../?product=prod-28" class="bio-btn" data-qris-link="prod-28" data-id-cta="Beli QRIS" data-en-cta="Polar Card">Beli QRIS</a>
+            <a href="https://dekamayoo.gumroad.com/l/rzdyr" target="_blank" rel="noopener" class="bio-btn">Gumroad ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="bio-card">
+        <img src="../demo/kasir/thumb-480.webp" alt="Preview Kasir POS Live Excel" width="480" height="300" class="bio-thumb" />
+        <div>
+          <div class="bio-card-head">
+            <h3 class="bio-card-title">Kasir POS &amp; Gudang Sync Excel (.xlsx)</h3>
+            <span class="bio-price" data-id-price="Rp 69.000" data-en-price="$12 USD">Rp 69.000</span>
+          </div>
+          <p class="bio-card-desc" data-id-copy="Sync 2-arah ke Excel lokal, barcode scanner, &amp; cetak struk." data-en-copy="2-way local Excel sync, barcode scanner &amp; thermal receipt print.">Sync 2-arah ke Excel lokal, barcode scanner, &amp; cetak struk.</p>
+          <div class="bio-actions">
+            <a href="../demo/kasir/" class="bio-btn bio-btn-primary" data-demo-link="kasir">▶ Live Demo</a>
+            <a href="../?product=prod-1" class="bio-btn" data-qris-link="prod-1" data-id-cta="Beli QRIS" data-en-cta="Polar Card">Beli QRIS</a>
+            <a href="https://dekamayoo.gumroad.com/l/tjhaab" target="_blank" rel="noopener" class="bio-btn">Gumroad ↗</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <h2 class="bio-sec-title" id="bioSecFree">Tools &amp; Template Gratis (MIT)</h2>
+    <div class="bio-link-list">
+      <a href="../free/apps/hpp-margin-calculator.html" class="bio-row-link">
+        <span>Kalkulator HPP &amp; Biaya Admin Marketplace<span class="bio-row-sub">Hitung margin jual bersih + ekspor CSV langsung di browser</span></span>
+        <span class="bio-tag">GRATIS</span>
+      </a>
+      <a href="../free/apps/invoice-lite-starter.html" class="bio-row-link">
+        <span>Pembuat Invoice PDF A4 Gratis<span class="bio-row-sub">Buat tagihan usaha &amp; simpan PDF tanpa login</span></span>
+        <span class="bio-tag">GRATIS</span>
+      </a>
+      <a href="../free/" class="bio-row-link" id="bioAllFreeLink">
+        <span>Semua 12 Produk &amp; Source Code Gratis (MIT)<span class="bio-row-sub">Buka koleksi alat UMKM, Developer, SEO, &amp; Tema Blogger</span></span>
+        <span class="bio-tag">12 TOOLS &rarr;</span>
+      </a>
+    </div>
+
+    <h2 class="bio-sec-title" id="bioSecMore">Katalog Lengkap &amp; Checkout Global</h2>
+    <div class="bio-link-list">
+      <a href="../#katalog" class="bio-row-link" id="bioMainCatalog">
+        <span>Semua 28 Aplikasi &amp; Source Code (Indonesia / QRIS)<span class="bio-row-sub">Invoice, Laundry, Antrian Suara, Booking, HRIS Laravel, Travel</span></span>
+        <span class="bio-tag">28 APPS &rarr;</span>
+      </a>
+      <a href="https://dekamayoo.gumroad.com/" target="_blank" rel="noopener" class="bio-row-link">
+        <span>Gumroad Official Store (Card / PayPal Instant .ZIP)<span class="bio-row-sub">KostPro, RestoPOS, POS Excel, Invoice Pro, &amp; Laundry POS</span></span>
+        <span class="bio-tag">GUMROAD &#8599;</span>
+      </a>
+      <a href="../en/" class="bio-row-link">
+        <span>Global USD Storefront (Polar.sh &bull; Visa / Apple Pay)<span class="bio-row-sub">All 28 international packages with interactive demos</span></span>
+        <span class="bio-tag">USD &rarr;</span>
+      </a>
+    </div>
+
+    <footer class="bio-foot">
+      <span>&copy; 2026 Ddev Kit</span>
+      <div style="display:flex;gap:14px;">
+        <a href="https://www.instagram.com/ddev_kit/" target="_blank" rel="noopener">Instagram</a>
+        <a href="mailto:dekamayooo+order@gmail.com">Email Order</a>
+      </div>
+    </footer>
+  </main>
+  <script src="bio.js"></script>
+</body>
+</html>
