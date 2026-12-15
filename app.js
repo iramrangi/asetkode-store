@@ -15,7 +15,8 @@ const SITE_CONFIG = {
   paymentMode: 'mayar', // otomatis membuka link Mayar bila tersedia di data-payment-url, atau fallback email jika masih mailto:
   bloggerOrigin: 'https://asetkode.blogspot.com',
   onlyReadyProducts: true, // true = hanya tampilkan produk yang sudah punya paket .ZIP & demo siap kirim
-  readyIds: ['prod-1', 'prod-2', 'prod-3', 'prod-4', 'prod-5', 'prod-6', 'prod-7', 'prod-8', 'prod-9', 'prod-10', 'prod-11', 'prod-12', 'prod-13', 'prod-14', 'prod-15', 'prod-16', 'prod-17', 'prod-18', 'prod-19', 'prod-20', 'prod-21', 'prod-22', 'prod-23', 'prod-24', 'prod-25', 'prod-26', 'prod-27', 'prod-28'],
+  readyIds: [],
+  enableBloggerSync: false,
   usdStoreUrl: 'https://polar.sh/ddev-studio',
   gasWebAppUrl: 'https://script.google.com/macros/s/AKfycbyOP0ljBzNyNmHFR9V3S7nwusTeIHFvpH2iQ0VfZMT8yauk2wJ_vJY5ApIGYwF5Dp_5/exec'
 };
@@ -130,1251 +131,7 @@ const STORAGE_WISHLIST_KEY = 'asetkode_wishlist_v1';
 const STORAGE_THEME_KEY = 'asetkode_bw_theme_v2';
 
 // Built-in fallback catalog (synced with asetkode.blogspot.com)
-const FALLBACK_PRODUCTS = [
-  {
-    "id": "prod-1",
-    "title": "Source Code Aplikasi Kasir (POS) & Inventaris Gudang Live Sync Excel (.xlsx)",
-    "titleEn": "POS Cashier & Warehouse Inventory Web App (Live Excel .XLSX Sync)",
-    "categories": [
-      "Aplikasi",
-      "Source Code",
-      "Web App",
-      "JavaScript"
-    ],
-    "price": "Rp 69.000",
-    "oldPrice": "Rp 199.000",
-    "priceUsd": "$12",
-    "oldPriceUsd": "$29",
-    "usdPaymentUrl": "https://buy.polar.sh/polar_cl_2gqekO0vfdY3DlEeuYcxYmZxo1a52IVLGuZKU29x925",
-    "paymentUrl": "#checkout-mayar",
-    "demoUrl": "demo/kasir/",
-    "postUrl": "https://asetkode.blogspot.com/2026/11/source-code-aplikasi-kasir-pos.html",
-    "version": "v2.4 (Terbaru)",
-    "stack": "HTML5 + JavaScript (Zero-Config) + Live Excel (.xlsx) Sync",
-    "license": "Personal & Komersial",
-    "openMode": "modal",
-    "demoType": "live_frame",
-    "thumbnailUrl": "demo/kasir/screenshot.webp",
-    "summary": "Aplikasi Point of Sale (Kasir Toko) dan Manajemen Inventaris Gudang modern berbasis web yang berjalan langsung di browser tanpa instalasi server rumit (Zero-Config). Dilengkapi fitur sinkronisasi dua arah otomatis dengan Microsoft Excel (.xlsx), pencarian barcode scanner, cetak struk thermal 58mm & 80mm, multi pembayaran (Tunai, QRIS, Kasbon), serta kartu stok gudang.",
-    "summaryEn": "Zero-Config web Point of Sale (POS) and warehouse inventory app with two-way Excel (.xlsx) sync, barcode scanner support, 58mm/80mm thermal receipts, multi-payment modes, and stock ledger.",
-    "features": [
-      "Zero-Config: Cukup klik 2x Buka_Aplikasi_Kasir.bat, langsung terbuka di browser tanpa install Apache/MySQL.",
-      "Live Sync 2-Arah Microsoft Excel (.xlsx): Setiap penjualan & perubahan stok otomatis mengupdate file Excel di komputer.",
-      "Mesin Kasir Cepat (POS) + Dukungan Barcode Scanner & Pintasan Tombol Keyboard (F1, F2, F4).",
-      "Cetak Struk Thermal (58mm & 80mm) Otomatis (@media print) & Invoice Digital.",
-      "Manajemen Stok Gudang, Peringatan Stok Menipis (Low Stock Alert), dan Kartu Mutasi Stok (IN/OUT/Opname).",
-      "Multi Metode Pembayaran: Tunai, QRIS, Transfer Bank, dan Pencatatan Kasbon / Piutang Tempo."
-    ],
-    "featuresEn": [
-      "Zero-Config setup: Double-click Buka_Aplikasi_Kasir.bat to launch immediately without Apache or MySQL.",
-      "2-Way Live Microsoft Excel (.xlsx) Sync: Every sale and inventory update syncs automatically with your workbook.",
-      "Fast POS Cashier with Barcode Scanner support and keyboard shortcuts (F1, F2, F4).",
-      "Automated 58mm & 80mm thermal receipt printing (@media print) & digital invoice view.",
-      "Warehouse Stock Management, low-stock alerts, and Stock Card Ledger (IN / OUT / Opname).",
-      "Multi-payment support: Cash, QRIS/Wallet, Bank Transfer, and customer credit ledger."
-    ],
-    "deliverablesEn": [
-      "100% Unencrypted Full Source Code (HTML5, CSS3, JavaScript).",
-      "One-click desktop launcher script + browser offline support.",
-      "Ready-to-use Excel (.xlsx) database workbook template.",
-      "Full documentation guide & Unlimited Commercial Project License."
-    ]
-  },
-  {
-    "id": "prod-2",
-    "title": "Template Landing Page UMKM & Cafe Modern Responsive (Order WhatsApp Langsung)",
-    "titleEn": "Modern SME & Cafe Responsive Landing Page Template (WhatsApp Order)",
-    "categories": [
-      "JavaScript",
-      "Template",
-      "Source Code"
-    ],
-    "price": "Rp 49.000",
-    "oldPrice": "Rp 99.000",
-    "priceUsd": "$9",
-    "oldPriceUsd": "$19",
-    "usdPaymentUrl": "https://buy.polar.sh/polar_cl_FhJaDpUubFgRr7vCHTzEhCTpLRKrevdsplXUX1O2awR",
-    "paymentUrl": "#checkout-mayar",
-    "demoUrl": "demo/umkm/",
-    "postUrl": "https://asetkode.blogspot.com/2026/11/template-landing-page-umkm-cafe-modern.html",
-    "version": "v2.0 (Terbaru)",
-    "stack": "HTML5 + CSS3 + Vanilla JS (Zero-Config)",
-    "license": "Personal & Komersial (Unlimited Project)",
-    "openMode": "modal",
-    "demoType": "live_frame",
-    "thumbnailUrl": "demo/umkm/screenshot.webp",
-    "summary": "Template Landing Page siap pakai untuk kedai kopi, resto, dan usaha UMKM lokal. Dilengkapi integrasi order langsung ke WhatsApp dengan rincian menu otomatis, filter katalog menu, integrasi Google Maps, mode gelap/terang, dan panduan kustomisasi tanpa coding.",
-    "summaryEn": "Ready-to-deploy responsive landing page for cafes, restaurants, and local businesses with interactive menu filtering, direct WhatsApp order formatting, dark/light mode, and zero coding customization.",
-    "features": [
-      "10+ Seksi siap pakai (Hero, Fitur, Harga/Pricing, Testimoni, FAQ, CTA, Footer).",
-      "Desain Clean & Modern dengan animasi halus tanpa membebani kecepatan loading.",
-      "100% Responsive di layar Desktop, Tablet, dan Smartphone.",
-      "Struktur kode HTML5 semantik yang rapi dan mudah diintegrasikan ke framework apa pun.",
-      "Sudah dilengkapi optimasi Meta SEO & Schema Markup."
-    ],
-    "featuresEn": [
-      "10+ ready sections (Hero, Interactive Menu Filter, Pricing, Testimonials, Maps, FAQ, Footer).",
-      "Clean responsive design with smooth micro-animations and fast loading speed.",
-      "100% Mobile-First responsive across Desktop, Tablet, and Smartphone.",
-      "Direct WhatsApp & online order formatting with dark/light theme support.",
-      "Built-in SEO Meta tags & JSON-LD Schema markup."
-    ],
-    "deliverablesEn": [
-      "Full HTML5, CSS3, and Vanilla JS Source Code.",
-      "SVG icon assets and color/typography customization guide.",
-      "Unlimited commercial license for agency & client websites."
-    ]
-  },
-  {
-    "id": "prod-3",
-    "title": "Script Python Otomatisasi Scraper & Export Data ke Excel / Google Sheets",
-    "titleEn": "Python Automated Web Scraper & Excel / Google Sheets Exporter",
-    "categories": [
-      "Python",
-      "Source Code"
-    ],
-    "price": "Rp 99.000",
-    "oldPrice": "Rp 199.000",
-    "priceUsd": "$15",
-    "oldPriceUsd": "$29",
-    "usdPaymentUrl": "https://buy.polar.sh/polar_cl_ujKMtXy5lLH0yavS8JKSE7BskRO6GGb18IQGd3Pxnjf",
-    "paymentUrl": "#checkout-mayar",
-    "demoUrl": "demo/scraper/",
-    "postUrl": "https://asetkode.blogspot.com/2026/11/script-python-otomatisasi-scraper_01983744995.html",
-    "version": "v1.5 (Terbaru)",
-    "stack": "Python 3.10+ (BeautifulSoup4 & Pandas)",
-    "license": "Personal & Komersial",
-    "openMode": "modal",
-    "demoType": "live_frame",
-    "thumbnailUrl": "demo/scraper/screenshot.webp",
-    "summary": "Kumpulan script otomatisasi Python siap pakai untuk mengambil, membersihkan, dan mengekspor data web secara terjadwal ke file Excel (.xlsx), CSV, maupun Google Sheets.",
-    "summaryEn": "Modular Python 3.10+ automation script to scrape, clean, and export structured web data on schedule to Excel (.xlsx), CSV, or Google Sheets with auto-retry and User-Agent rotation.",
-    "features": [
-      "Dilengkapi fitur retry otomatis, rotasi User-Agent, dan penanganan error jaringan.",
-      "Ekspor hasil data langsung ke format Excel (.xlsx) rapi atau CSV.",
-      "Kode modular dengan komentar penjelasan bahasa Indonesia di setiap fungsi.",
-      "Dapat dijalankan otomatis secara terjadwal di Windows maupun Linux."
-    ],
-    "featuresEn": [
-      "Built-in automatic retries, User-Agent rotation, and network resilience handling.",
-      "Export clean structured datasets directly to Excel (.xlsx), CSV, or Google Sheets.",
-      "Modular, readable Python architecture easy to adapt for any target website.",
-      "Supports scheduled automated cron execution on Windows, macOS, or Linux."
-    ],
-    "deliverablesEn": [
-      "Full Python (.py) Source Code + requirements.txt.",
-      "Step-by-step Python environment setup and configuration guide.",
-      "Sample scraping presets & clean target selectors."
-    ]
-  },
-  {
-    "id": "prod-4",
-    "title": "Source Code Aplikasi E-Commerce & Katalog Toko Online Checkout QRIS",
-    "titleEn": "PHP 8 E-Commerce Store & Online Catalog Platform (MySQL PDO)",
-    "categories": [
-      "PHP",
-      "Web App",
-      "Source Code"
-    ],
-    "price": "Rp 169.000",
-    "oldPrice": "Rp 349.000",
-    "priceUsd": "$25",
-    "oldPriceUsd": "$49",
-    "usdPaymentUrl": "https://buy.polar.sh/polar_cl_lufYFGaik2pMgJza2yeUFvLU0pxQrtP5P6nsy1pe95A",
-    "paymentUrl": "#checkout-mayar",
-    "demoUrl": "demo/ecommerce/",
-    "postUrl": "https://asetkode.blogspot.com/2026/11/source-code-aplikasi-e-commerce-katalog_0585515657.html",
-    "version": "v3.0 (Terbaru)",
-    "stack": "PHP 8 Native (PDO MySQL) + Responsive CSS + QRIS Checkout",
-    "license": "Personal & Komersial",
-    "openMode": "modal",
-    "demoType": "live_frame",
-    "thumbnailUrl": "demo/ecommerce/screenshot.webp",
-    "summary": "Source code platform toko online dan katalog produk lengkap dengan keranjang belanja interaktif, perhitungan ongkos kirim otomatis, manajemen pesanan, dan integrasi pembayaran QRIS & Virtual Account.",
-    "summaryEn": "Full PHP 8 & MySQL PDO e-commerce platform with multi-category product catalog, live cart, product variants, discount vouchers, admin order dashboard, and QRIS/global payment webhook support.",
-    "features": [
-      "Katalog produk multi-kategori dengan pencarian cepat & filter harga.",
-      "Keranjang belanja (Cart) real-time tanpa reload halaman.",
-      "Manajemen produk, varian ukuran/warna, diskon voucher, dan stok otomatis.",
-      "Dashboard Admin lengkap untuk memantau pesanan masuk dan laporan penjualan.",
-      "Desain Mobile-First yang sangat nyaman diakses dari smartphone pembeli."
-    ],
-    "featuresEn": [
-      "Multi-category storefront catalog with instant search and price range filters.",
-      "Real-time Shopping Cart without page reloads.",
-      "Product variants, coupon voucher discounts, and automatic stock deduction.",
-      "Complete Admin Panel for order tracking and sales revenue analytics.",
-      "Mobile-First storefront UI optimized for conversion."
-    ],
-    "deliverablesEn": [
-      "Full PHP 8 (PDO Prepared Statements) 100% Open Source Code.",
-      "Pre-seeded MySQL database (database.sql) with categories, variants, and sample products.",
-      "Deployment & setup guide for XAMPP, Laragon, or cPanel hosting."
-    ]
-  },
-  {
-    "id": "prod-5",
-    "title": "Admin Dashboard & Analytics UI Kit Modern (Dark/Light Mode)",
-    "titleEn": "Modern Admin Dashboard & Analytics UI Kit (Dark & Light Mode)",
-    "categories": [
-      "JavaScript",
-      "Desain Web",
-      "Template",
-      "Web App",
-      "Source Code"
-    ],
-    "price": "Rp 89.000",
-    "oldPrice": "Rp 179.000",
-    "priceUsd": "$14",
-    "oldPriceUsd": "$29",
-    "usdPaymentUrl": "https://buy.polar.sh/polar_cl_7wOmgIXoXBcqzK4OH0ljaPUFObFFfSKGe96u50sBoRr",
-    "paymentUrl": "#checkout-mayar",
-    "demoUrl": "demo/dashboard-ui/",
-    "postUrl": "https://asetkode.blogspot.com/2026/11/admin-dashboard-analytics-ui-kit-modern_01645151510.html",
-    "version": "v2.1 (Terbaru)",
-    "stack": "HTML5 + CSS3 + Vanilla JS + SVG Charts (Zero-Dependency)",
-    "license": "Personal & Komersial (Unlimited)",
-    "openMode": "modal",
-    "demoType": "live_frame",
-    "thumbnailUrl": "demo/dashboard-ui/screenshot.webp",
-    "summary": "Template Admin Dashboard profesional dengan 25+ komponen halaman siap pakai, grafik analitik interaktif, tabel data responsif, dan fitur Dark/Light Mode instan. Cocok untuk backend aplikasi Laravel, Node.js, maupun Python.",
-    "summaryEn": "Multi-page SaaS & admin analytics dashboard template featuring interactive SVG charts, CRUD data tables, form components, printable invoices, auth screens, and Dark/Light themes.",
-    "features": [
-      "5+ Template halaman siap pakai (Dashboard Analitik, Tabel CRUD, Formulir UI Kit, Faktur Cetak, Auth Login/Daftar).",
-      "Grafik SVG interaktif bawaan (Line/Area, Bar, Donut) tanpa CDN eksternal — jalan 100% offline.",
-      "Dark Mode & Light Mode otomatis tersimpan di localStorage.",
-      "Sidebar navigasi lipat & responsif di layar Desktop, Tablet, maupun Smartphone.",
-      "Tabel CRUD interaktif lengkap dengan pencarian, filter, pagination, tambah/edit, & ekspor CSV."
-    ],
-    "featuresEn": [
-      "5+ complete admin templates: Analytics Dashboard, CRUD Data Table, Form Kit, Printable Invoice, and Auth pages.",
-      "Interactive built-in SVG Charts (Line/Area, Bar, Donut) with zero external CDN dependencies.",
-      "Persistent Dark Mode & Light Mode saved in localStorage.",
-      "Collapsible responsive sidebar across Desktop, Tablet, and Mobile.",
-      "Full CRUD table with search, filters, sorting, pagination, add/edit modal, and CSV export."
-    ],
-    "deliverablesEn": [
-      "Modular HTML5, CSS3, and Vanilla JS Source Code (no heavy bundler required).",
-      "SVG chart components, validation forms, printable invoices, and modals.",
-      "Customization guide (PANDUAN.md) & Commercial License (LISENSI.txt)."
-    ]
-  },
-  {
-    "id": "prod-6",
-    "title": "Bot Auto-Responder & Notifikasi Laporan Otomatis Telegram / Webhook",
-    "titleEn": "Telegram Auto-Responder Bot & Webhook Reporting System (Python)",
-    "categories": [
-      "Python",
-      "Source Code",
-      "Web App"
-    ],
-    "price": "Rp 119.000",
-    "oldPrice": "Rp 249.000",
-    "priceUsd": "$19",
-    "oldPriceUsd": "$39",
-    "usdPaymentUrl": "https://buy.polar.sh/polar_cl_YyNN2n3ceJNptzFy1SUkIKBAOxbb04BaUICEO3iIted",
-    "paymentUrl": "#checkout-mayar",
-    "demoUrl": "demo/bot-responder/",
-    "postUrl": "https://asetkode.blogspot.com/2026/11/bot-auto-responder-notifikasi-laporan_01829563560.html",
-    "version": "v1.8 (Terbaru)",
-    "stack": "Python 3.10+ (Asyncio & REST API)",
-    "license": "Personal & Komersial",
-    "openMode": "modal",
-    "demoType": "live_frame",
-    "thumbnailUrl": "demo/bot-responder/screenshot.webp",
-    "summary": "Source code bot otomatisasi Python untuk mengirim notifikasi transaksi, laporan harian database/Excel, pemantauan server, serta balasan menu otomatis secara real-time.",
-    "summaryEn": "Python asyncio Telegram bot with custom regex auto-reply rules, inline keyboards, external webhook report receiver, and CSV activity export.",
-    "features": [
-      "Arsitektur Asynchronous Python yang ringan dan merespons dalam hitungan milidetik.",
-      "Mendukung pengiriman laporan otomatis (teks, tabel gambar, maupun file Excel/PDF).",
-      "Menu tombol interaktif (Inline Keyboard) yang mudah dikustomisasi sesuai kebutuhan bisnis.",
-      "Dilengkapi sistem pencatatan log aktivitas dan auto-reconnect saat koneksi terputus."
-    ],
-    "featuresEn": [
-      "Lightweight Asynchronous Python engine with millisecond response speed.",
-      "Supports automated alerts & rich replies (text, inline keyboards, webhook payloads).",
-      "Easy rule matching & custom command triggers without editing core boilerplate.",
-      "Includes activity logging, auto-reconnect handling, and CSV log export."
-    ],
-    "deliverablesEn": [
-      "Modular Python Source Code + environment template (.env.example).",
-      "Step-by-step BotFather token setup & 24/7 VPS/Railway deployment guide.",
-      "Commercial license for internal tools and client automation."
-    ]
-  },
-  {
-    "id": "prod-7",
-    "title": "Source Code Aplikasi Kalkulator Pengeluaran & Finansial (Windows .EXE + Android .APK)",
-    "titleEn": "Personal Expense & Financial Budget Tracker Web App (Offline PWA)",
-    "categories": [
-      "JavaScript",
-      "Template",
-      "Web App",
-      "Source Code"
-    ],
-    "price": "Rp 45.000",
-    "oldPrice": "Rp 99.000",
-    "priceUsd": "$7",
-    "oldPriceUsd": "$15",
-    "usdPaymentUrl": "https://buy.polar.sh/polar_cl_kKEkZ01SZ5LKJG6sHGHi9ExSQj6I95G2u5OKv0wnLDS",
-    "paymentUrl": "#checkout-mayar",
-    "demoUrl": "demo/finansial/",
-    "postUrl": "https://asetkode.blogspot.com/2026/11/source-code-aplikasi-kalkulator.html",
-    "version": "v2.0 (Terbaru)",
-    "stack": "HTML5 + CSS3 + Vanilla JS + PWA Manifest (Desktop/Android WebView Ready)",
-    "license": "Personal & Komersial",
-    "openMode": "modal",
-    "demoType": "live_frame",
-    "thumbnailUrl": "demo/finansial/screenshot.webp",
-    "summary": "Template website Link-in-Bio modern dan super ringan dengan skor 100 PageSpeed. Bebas biaya langganan bulanan selamanya, bisa di-hosting 100% gratis di GitHub Pages, Vercel, atau Netlify. Lengkap dengan integrasi WhatsApp, medsos, katalog produk, dan mode gelap/terang.",
-    "summaryEn": "Offline-ready financial tracker & budget planner with 4 KPI cards, category spending donut chart, budget limits, savings goal calculator, and CSV export.",
-    "features": [
-      "Buku kas pemasukan & pengeluaran harian dengan KPI Saldo Bersih dan Rasio Tabungan.",
-      "Grafik Donut SVG interaktif & progress bar batas anggaran per kategori.",
-      "Kalkulator target tabungan & simulasi imbal hasil bulanan otomatis.",
-      "Dukungan Dark Mode & Light Mode, ekspor CSV Excel, serta tombol bagikan ringkasan ke WhatsApp.",
-      "Dilengkapi manifest PWA, file launcher .bat Desktop, & panduan pembungkusan WebView APK."
-    ],
-    "featuresEn": [
-      "Daily income & expense ledger with Net Balance and Savings Ratio KPIs.",
-      "Interactive Donut SVG expense breakdown & category budget progress bars.",
-      "Built-in Savings Goal Calculator & compound yield estimator.",
-      "Dark/Light mode, CSV Excel export, and PWA manifest ready for mobile install."
-    ],
-    "deliverablesEn": [
-      "100% Offline HTML5, CSS3, JS Source Code + manifest.json.",
-      "Desktop quick-launch script & packaging documentation.",
-      "Personal & Commercial License (LISENSI.txt)."
-    ]
-  },
-  {
-    "id": "prod-8",
-    "title": "Script Python Auto-Converter PDF to Word / Excel & OCR Text Extractor",
-    "titleEn": "Python Batch PDF to Word / Excel Converter & OCR Extractor (CLI + GUI)",
-    "categories": [
-      "Python",
-      "Source Code"
-    ],
-    "price": "Rp 39.000",
-    "oldPrice": "Rp 89.000",
-    "priceUsd": "$7",
-    "oldPriceUsd": "$15",
-    "usdPaymentUrl": "https://buy.polar.sh/polar_cl_ar1xkNq0iMl025ZKO1E1KmFxArmimr8CsbfMU1MPj2C",
-    "paymentUrl": "#checkout-mayar",
-    "demoUrl": "demo/pdf-converter/",
-    "postUrl": "https://asetkode.blogspot.com/2026/11/script-python-auto-converter-pdf-to.html",
-    "version": "v1.3 (Terbaru)",
-    "stack": "Python 3.10+ (pdfplumber, openpyxl, python-docx)",
-    "license": "Personal & Komersial",
-    "openMode": "modal",
-    "demoType": "live_frame",
-    "thumbnailUrl": "demo/pdf-converter/screenshot.webp",
-    "summary": "Script otomatisasi Python siap pakai untuk mengonversi dokumen PDF ke format Word (.docx) atau tabel Excel (.xlsx) tanpa watermark, tanpa batasan jumlah halaman, dan tanpa risiko kebocoran data karena semua proses berjalan 100% lokal di komputer Anda.",
-    "summaryEn": "Python tool to extract tables and text from native and scanned PDFs into formatted Word (.docx) or Excel (.xlsx) files with both CLI and Tkinter GUI modes.",
-    "features": [
-      "Konversi tabel dari PDF langsung ke file Excel (.xlsx) rapi dengan pemisahan kolom otomatis.",
-      "Ekstrak teks dan paragraf PDF ke dokumen Word (.docx) dengan format yang terjaga.",
-      "Fitur Batch Processing: convert puluhan file PDF sekaligus dalam satu folder.",
-      "100% Offline & Privat: data dokumen Anda tidak pernah dikirim ke server pihak ketiga.",
-      "Dilengkapi antarmuka GUI sederhana (Tkinter) tinggal klik tombol pilih file."
-    ],
-    "featuresEn": [
-      "Extract PDF tables cleanly into Excel (.xlsx) spreadsheets with structured columns.",
-      "Convert PDF text and paragraphs into editable Word (.docx) documents.",
-      "Batch processing for multiple PDF files across an entire folder in seconds.",
-      "100% Offline & Private: sensitive documents never leave your machine.",
-      "Includes simple Tkinter Desktop GUI plus CLI automation mode."
-    ],
-    "deliverablesEn": [
-      "Full Python (.py) Source Code for both CLI and GUI desktop versions.",
-      "requirements.txt & dependency installation guide.",
-      "Windows, macOS, and Linux quick-start manual."
-    ]
-  },
-  {
-    "id": "prod-9",
-    "title": "Template Landing Page Undangan Digital Pernikahan & Event Responsive",
-    "titleEn": "Responsive Digital Wedding & Event Invitation Landing Page",
-    "categories": [
-      "JavaScript",
-      "Desain Web",
-      "Template",
-      "Source Code"
-    ],
-    "price": "Rp 45.000",
-    "oldPrice": "Rp 99.000",
-    "priceUsd": "$7",
-    "oldPriceUsd": "$15",
-    "usdPaymentUrl": "https://buy.polar.sh/polar_cl_IqjHhZCSNsnCTEedwm7zAPS2SmhAy7M76ypVn1UYK7T",
-    "paymentUrl": "#checkout-mayar",
-    "demoUrl": "demo/undangan/",
-    "postUrl": "https://asetkode.blogspot.com/2026/11/template-landing-page-undangan-digital.html",
-    "version": "v2.0 (Terbaru)",
-    "stack": "HTML5 + CSS3 + JavaScript (Audio Player & RSVP)",
-    "license": "Personal & Komersial",
-    "openMode": "modal",
-    "demoType": "live_frame",
-    "thumbnailUrl": "demo/undangan/screenshot.webp",
-    "summary": "Template website undangan digital pernikahan atau event modern dengan desain aesthetic dan fitur premium. Sangat cocok bagi Anda yang ingin membuka jasa pembuatan undangan online atau untuk acara pernikahan sendiri.",
-    "summaryEn": "Elegant digital wedding invitation template with custom guest URL parameters, gallery, countdown timer, background audio player, and RSVP form.",
-    "features": [
-      "Tombol Buka Undangan dengan efek animasi tirai halus (AOS Animation).",
-      "Background Music Player dengan tombol kontrol putar/jeda melayang.",
-      "Countdown Timer hitung mundur menuju hari-H acara secara real-time.",
-      "Fitur Amplop Digital: Nomor rekening & scan QRIS dengan tombol 1-klik salin nomor.",
-      "Form RSVP ucapan & konfirmasi kehadiran buku tamu.",
-      "Integrasi Google Maps petunjuk arah lokasi acara."
-    ],
-    "featuresEn": [
-      "Smooth AOS animated invitation cover reveal button.",
-      "Floating Background Music player with play/pause control.",
-      "Real-time Event Countdown Timer to the wedding day.",
-      "Digital Gift / Bank details copy & interactive RSVP guestbook with wishes.",
-      "Integrated Google Maps venue directions & calendar save button."
-    ],
-    "deliverablesEn": [
-      "Complete HTML5, CSS3, and JavaScript invitation source code.",
-      "Customization guide to edit photos, couple names, dates, and payment info.",
-      "Commercial license to resell custom event websites to clients."
-    ]
-  },
-  {
-    "id": "prod-10",
-    "title": "Bot Telegram Pengingat Tagihan & Jadwal Otomatis (Google Sheets API)",
-    "titleEn": "Telegram Billing Reminder & Due-Date Scheduler Bot (Python / CSV)",
-    "categories": [
-      "Python",
-      "Source Code",
-      "Web App"
-    ],
-    "price": "Rp 49.000",
-    "oldPrice": "Rp 99.000",
-    "priceUsd": "$9",
-    "oldPriceUsd": "$19",
-    "usdPaymentUrl": "https://buy.polar.sh/polar_cl_7mc0ZY2T5D2KYPtLSRXIt20RELCMzy4K96ieU1RbEu0",
-    "paymentUrl": "#checkout-mayar",
-    "demoUrl": "demo/bot-tagihan/",
-    "postUrl": "https://asetkode.blogspot.com/2026/11/bot-telegram-pengingat-tagihan-jadwal.html",
-    "version": "v1.4 (Terbaru)",
-    "stack": "Python 3.10+ (Telegram Bot API & Google Sheets API)",
-    "license": "Personal & Komersial",
-    "openMode": "modal",
-    "demoType": "live_frame",
-    "thumbnailUrl": "demo/bot-tagihan/screenshot.webp",
-    "summary": "Bot otomatisasi yang terhubung langsung dengan Google Sheets. Bot akan membaca tanggal jatuh tempo tagihan, jadwal sewa, atau agenda penting, lalu secara otomatis mengirimkan pesan pengingat ke chat atau grup Telegram tanpa perlu repot cek spreadsheet manual setiap hari.",
-    "summaryEn": "Automated Python billing reminder bot that tracks due dates (H-3, H-0, overdue) from CSV or Google Sheets and pushes formatted alerts to Telegram.",
-    "features": [
-      "Sinkronisasi real-time dengan Google Sheets pribadi Anda.",
-      "Auto-cron check setiap pagi untuk mendeteksi tagihan/agenda yang jatuh tempo hari ini atau H-3.",
-      "Kirim notifikasi otomatis langsung ke akun Telegram pribadi atau grup tim.",
-      "Template pesan notifikasi profesional yang rapi dan bisa dikustomisasi sesuka hati.",
-      "Bisa berjalan 24/7 di VPS murah atau bahkan gratisan (Google Cloud Run / Railway)."
-    ],
-    "featuresEn": [
-      "Real-time sync with Google Sheets or CSV billing ledgers.",
-      "Automated daily cron checks for invoices due today or H-3 advance reminders.",
-      "Direct Telegram alerts to individual users or finance team groups.",
-      "Customizable notification templates and 24/7 cloud-ready worker design."
-    ],
-    "deliverablesEn": [
-      "Full Python Bot Source Code ready to run.",
-      "Sample Google Sheets billing template with due-date columns.",
-      "Setup guide for Telegram BotFather & Google Service Account credentials (.env.example)."
-    ]
-  },
-  {
-    "id": "prod-11",
-    "title": "Source Code Sistem Absensi Siswa & Karyawan QR Code Berbasis Web PHP",
-    "titleEn": "QR Code Employee & Student Attendance System (PHP 8 + MySQL)",
-    "categories": [
-      "PHP",
-      "Web App",
-      "Source Code"
-    ],
-    "price": "Rp 59.000",
-    "oldPrice": "Rp 129.000",
-    "priceUsd": "$12",
-    "oldPriceUsd": "$25",
-    "usdPaymentUrl": "https://buy.polar.sh/polar_cl_yPImlJVfC7FVlXymcznKng6hvqlRh1dzgekeU0xBGpf",
-    "paymentUrl": "#checkout-mayar",
-    "demoUrl": "demo/absensi/",
-    "postUrl": "https://asetkode.blogspot.com/2026/11/source-code-sistem-absensi-siswa.html",
-    "version": "v2.1 (Terbaru)",
-    "stack": "PHP Native + MySQL + HTML5 QR Code Scanner",
-    "license": "Personal & Komersial",
-    "openMode": "modal",
-    "demoType": "live_frame",
-    "thumbnailUrl": "demo/absensi/screenshot.webp",
-    "summary": "Aplikasi absensi praktis dan instan tanpa alat fingerprint mahal. Karyawan atau siswa cukup melakukan scan QR Code dinamis menggunakan kamera smartphone masing-masing untuk mencatat kehadiran secara akurat.",
-    "summaryEn": "PHP 8 PDO + MySQL attendance web app with browser camera QR scanning (BarcodeDetector + USB scanner), late threshold calculation, printable QR ID cards, and Excel/CSV export.",
-    "features": [
-      "Scan QR Code instan langsung lewat kamera browser smartphone tanpa instal aplikasi APK.",
-      "Pencatatan waktu hadir, jam masuk, jam pulang, dan status terlambat otomatis.",
-      "Dashboard admin untuk melihat kehadiran harian dan grafik statistik bulanan.",
-      "Ekspor rekapitulasi kehadiran seluruh karyawan/siswa ke format Excel (.xlsx).",
-      "Manajemen data karyawan/siswa, divisi, dan jadwal kerja."
-    ],
-    "featuresEn": [
-      "Instant browser camera QR Code scanning without installing native mobile apps.",
-      "Automatic Check-In, Check-Out, and Late arrival status logging.",
-      "Admin Dashboard with daily attendance KPIs and 7-day trend chart.",
-      "Deterministic printable QR ID cards generator + Excel (.xlsx/.csv) attendance export."
-    ],
-    "deliverablesEn": [
-      "Full PHP 8 Native Source Code + ready-to-import MySQL database (.sql).",
-      "Bundled offline HTML5 QR scanner & SVG card generator.",
-      "Step-by-step XAMPP/Laragon setup guide & commercial license."
-    ]
-  },
-  {
-    "id": "prod-12",
-    "title": "Starter Kit Payment Gateway Midtrans & Mayar QRIS Siap Pakai (PHP)",
-    "titleEn": "Payment Gateway Starter Kit for Midtrans & Mayar (PHP 8 + Webhook)",
-    "categories": [
-      "PHP",
-      "Source Code"
-    ],
-    "price": "Rp 65.000",
-    "oldPrice": "Rp 139.000",
-    "priceUsd": "$12",
-    "oldPriceUsd": "$25",
-    "usdPaymentUrl": "https://buy.polar.sh/polar_cl_LcoZCZq4QDRXMLiTadO1hESsRKQMrVfExP0XQ0QPB24",
-    "paymentUrl": "#checkout-mayar",
-    "demoUrl": "demo/payment-kit/",
-    "postUrl": "https://asetkode.blogspot.com/2026/11/starter-kit-payment-gateway-midtrans.html",
-    "version": "v1.2 (Terbaru)",
-    "stack": "PHP 8 Native (cURL, Webhook Handler, QRIS)",
-    "license": "Personal & Komersial",
-    "openMode": "modal",
-    "demoType": "live_frame",
-    "thumbnailUrl": "demo/payment-kit/screenshot.webp",
-    "summary": "Modul starter kit siap pakai untuk menerima pembayaran otomatis QRIS, GoPay, OVO, ShopeePay, dan Virtual Account bank (BCA, BNI, BRI, Mandiri) di website Anda. Dilengkapi endpoint webhook otomatis yang mengubah status order jadi LUNAS detik itu juga.",
-    "summaryEn": "Production-ready PHP integration starter kit for invoice creation, MySQL transaction logging, signature verification webhooks, and sandbox testing.",
-    "features": [
-      "Mendukung 2 gateway populer sekaligus: Midtrans Snap & Mayar Payment Link.",
-      "Halaman checkout responsif dengan pop-up QRIS real-time.",
-      "Webhook notification handler untuk verifikasi pembayaran otomatis dari server payment.",
-      "Contoh kode bersih dan modular, mudah ditempel ke web toko online atau sistem Anda yang sudah ada.",
-      "Termasuk mode Sandbox (testing) dan mode Production (live)."
-    ],
-    "featuresEn": [
-      "Dual gateway starter architecture supporting Snap / Payment Link & instant webhooks.",
-      "Responsive checkout flow with instant status verification listener.",
-      "Clean modular PHP webhook handler to mark orders paid automatically.",
-      "Includes both Sandbox testing simulator and Production setup instructions."
-    ],
-    "deliverablesEn": [
-      "Full PHP checkout, API request helper, and Webhook listener source code.",
-      "Lightweight transaction schema SQL script for order logging.",
-      "Integration guide & Plug-and-Play examples."
-    ]
-  },
-  {
-    "id": "prod-13",
-    "title": "Source Code Kasir Toko Sederhana & Cetak Struk Mini POS (Zero-Config XAMPP)",
-    "titleEn": "Mini POS Store Cashier & 58mm Thermal Receipt App (PHP 8 + MySQL)",
-    "categories": [
-      "PHP",
-      "Web App",
-      "Source Code"
-    ],
-    "price": "Rp 75.000",
-    "oldPrice": "Rp 150.000",
-    "priceUsd": "$12",
-    "oldPriceUsd": "$25",
-    "usdPaymentUrl": "https://buy.polar.sh/polar_cl_YdQciZ7F6l7zBwpB2jDxK5QkqvcXlysmuWnLf0H3aS2",
-    "paymentUrl": "#checkout-mayar",
-    "demoUrl": "demo/kasir-php/",
-    "postUrl": "https://asetkode.blogspot.com/2026/11/source-code-kasir-toko-sederhana-cetak.html",
-    "version": "v1.5 (Terbaru)",
-    "stack": "PHP Native + MySQL + Bootstrap (Mudah untuk Pemula)",
-    "license": "Personal & Komersial",
-    "openMode": "modal",
-    "demoType": "live_frame",
-    "thumbnailUrl": "demo/kasir-php/screenshot.webp",
-    "summary": "Aplikasi kasir penjualan dan manajemen stok barang versi ringan tanpa framework rumit. Sangat mudah dipahami bagi pemula yang baru belajar PHP atau UMKM yang membutuhkan sistem kasir simpel tanpa perlu instal Node.js atau Composer.",
-    "summaryEn": "Lightweight PHP & MySQL point-of-sale application for retail shops with barcode product lookup, automatic stock deduction, daily sales reports, and 58mm thermal printing.",
-    "features": [
-      "Transaksi penjualan kasir cepat dengan hitung kembalian otomatis.",
-      "Fitur cetak struk nota belanja langsung ke printer thermal (58mm) atau simpan PDF.",
-      "Manajemen data barang, harga beli, harga jual, dan stok otomatis berkurang saat terjual.",
-      "Laporan omzet penjualan harian dan bulanan sederhana.",
-      "Desain antarmuka bersih menggunakan Bootstrap 5, nyaman di layar laptop maupun tablet kasir."
-    ],
-    "featuresEn": [
-      "Fast cashier checkout screen with instant change calculation and barcode search.",
-      "Print clean 58mm thermal receipts or save transaction PDFs.",
-      "Automatic inventory stock deduction and real-time profit estimation.",
-      "Zero-dependency PHP + Bootstrap 5 UI ready for retail counters and tablets."
-    ],
-    "deliverablesEn": [
-      "Zero-Config PHP Native Source Code (no Composer required).",
-      "Pre-populated .sql database with sample retail SKUs.",
-      "Setup guide & unlimited commercial usage rights."
-    ]
-  },
-  {
-    "id": "prod-14",
-    "title": "Template Desain Web Company Profile & Digital Agency Modern (HTML5 + Tailwind)",
-    "titleEn": "Modern Digital Agency & Company Profile HTML5 Template",
-    "categories": [
-      "Desain Web",
-      "Template",
-      "Source Code",
-      "JavaScript"
-    ],
-    "price": "Rp 59.000",
-    "oldPrice": "Rp 149.000",
-    "priceUsd": "$9",
-    "oldPriceUsd": "$19",
-    "usdPaymentUrl": "https://buy.polar.sh/polar_cl_tA48uVg3o8VgRgMlo5YIYId6XczToBhpjwfZv0uhqRB",
-    "paymentUrl": "#checkout-mayar",
-    "demoUrl": "demo/agency/",
-    "postUrl": "https://asetkode.blogspot.com/2026/11/template-desain-web-company-profile.html",
-    "version": "v2.2 (Terbaru)",
-    "stack": "HTML5 + Tailwind CSS + Vanilla JS",
-    "license": "Personal & Komersial (Unlimited Project)",
-    "openMode": "modal",
-    "demoType": "live_frame",
-    "thumbnailUrl": "demo/agency/screenshot.webp",
-    "summary": "Desain web Company Profile & Agensi Digital modern dengan tata letak bersih, dark/light mode, portofolio interaktif, tabel paket layanan, dan form kontak cepat. Cocok untuk bisnis jasa, studio kreatif, dan freelancer.",
-    "summaryEn": "High-converting agency & company profile landing page with service tiers, portfolio showcase, testimonials, FAQ accordion, Dark/Light mode, and easy config.js setup.",
-    "features": [
-      "8+ Halaman & Seksi Siap Pakai (Hero, Layanan, Portofolio, Tim, Harga, Testimoni, FAQ, Kontak).",
-      "Desain Web Responsif 100% di Desktop, Tablet, dan Smartphone.",
-      "Animasi Scroll Halus & Skor Performa Tinggi (Tanpa Framework Berat).",
-      "Kode HTML5 & CSS Rapi Mudah Diganti Logo, Warna, dan Teks."
-    ],
-    "featuresEn": [
-      "8+ high-converting agency sections (Hero, Services, Case Studies, Pricing, FAQ, Contact).",
-      "100% responsive grid across Desktop, Tablet, and Mobile devices.",
-      "Smooth scroll animations and clean semantic HTML5 for top Lighthouse performance.",
-      "Easy config.js brand customization for logos, colors, and contact links."
-    ],
-    "deliverablesEn": [
-      "Full HTML5, CSS3, and JavaScript Source Code.",
-      "SVG assets & quick customization guide.",
-      "Commercial license for unlimited client websites."
-    ]
-  },
-  {
-    "id": "prod-15",
-    "title": "Desain Web Portfolio Pribadi & Link-in-Bio Kreator Minimalis (Dark/Light)",
-    "titleEn": "Creator Link-in-Bio & Mini Portfolio Web Template (Dark/Light)",
-    "categories": [
-      "Desain Web",
-      "Template",
-      "JavaScript",
-      "Source Code"
-    ],
-    "price": "Rp 39.000",
-    "oldPrice": "Rp 89.000",
-    "priceUsd": "$7",
-    "oldPriceUsd": "$15",
-    "usdPaymentUrl": "https://buy.polar.sh/polar_cl_whDfPJ5r7YHYdpWPxkb4ml3dHsxCCV8Mu4jo93s6NFy",
-    "paymentUrl": "#checkout-mayar",
-    "demoUrl": "demo/biolink/",
-    "postUrl": "https://asetkode.blogspot.com/2026/11/desain-web-portfolio-pribadi-link-in.html",
-    "version": "v1.4 (Terbaru)",
-    "stack": "HTML5 + CSS3 + JavaScript",
-    "license": "Personal & Komersial",
-    "openMode": "modal",
-    "demoType": "live_frame",
-    "thumbnailUrl": "demo/biolink/screenshot.webp",
-    "summary": "Template desain web portfolio pribadi sekaligus halaman Link-in-Bio profesional untuk developer, desainer, content creator, dan pekerja lepas. Tampil elegan dan cepat diakses dari bio Instagram/TikTok.",
-    "summaryEn": "Self-hosted link-in-bio & creator portfolio card with bento stats, project showcase modals, service rate cards, .vcf contact download, and zero monthly fees.",
-    "features": [
-      "Gabungan Halaman Link-in-Bio & Showcase Portofolio Karya.",
-      "Tombol Salin Email & Tautan Sosial Media 1-Klik.",
-      "Mode Gelap & Terang Otomatis.",
-      "Sangat Ringan (<100 KB) & Ramah SEO."
-    ],
-    "featuresEn": [
-      "Unified Link-in-Bio hub and featured project showcase gallery.",
-      "One-click email copy, vCard contact save (.vcf), and social profile buttons.",
-      "Smooth Dark & Light theme toggle saved automatically.",
-      "Ultra-lightweight (<100 KB) with instant page loads."
-    ],
-    "deliverablesEn": [
-      "Complete HTML5, CSS3, and JavaScript source files + config.js.",
-      "Free static deployment guide & commercial license."
-    ]
-  },
-  {
-    "id": "prod-16",
-    "title": "Program Aplikasi Manajemen Antrian & Tiket Layanan Pelanggan Web + Suara Panggil",
-    "titleEn": "Digital Queue & Counter Calling Web System with Voice Synth",
-    "categories": [
-      "Program",
-      "Web App",
-      "Source Code",
-      "JavaScript"
-    ],
-    "price": "Rp 89.000",
-    "oldPrice": "Rp 199.000",
-    "priceUsd": "$15",
-    "oldPriceUsd": "$29",
-    "usdPaymentUrl": "https://buy.polar.sh/polar_cl_1rNakvqCFhuzeVjpqRHGVEg8MnqIJEt5uUNjp3wNP8J",
-    "paymentUrl": "#checkout-mayar",
-    "demoUrl": "demo/antrian/",
-    "postUrl": "https://asetkode.blogspot.com/2026/11/program-aplikasi-manajemen-antrian_3.html",
-    "version": "v1.8 (Terbaru)",
-    "stack": "HTML5 + JavaScript + Web Speech API (Zero-Config)",
-    "license": "Personal & Komersial",
-    "openMode": "modal",
-    "demoType": "live_frame",
-    "thumbnailUrl": "demo/antrian/screenshot.webp",
-    "summary": "Program antrian digital berbasis web untuk klinik, apotek, bengkel, loket pelayanan, dan toko servis. Dilengkapi layar monitor antrian, tombol panggil suara otomatis bahasa Indonesia, dan cetak nomor antrian.",
-    "summaryEn": "Zero-Config queue management app with Operator console, synced TV waiting-room display, ticket kiosk thermal print, Web Speech voice calling, and CSV logs.",
-    "features": [
-      "Panggilan Suara Otomatis Bahasa Indonesia (Nomor Antrian & Loket).",
-      "Layar Monitor Antrian Fullscreen untuk TV/Monitor Ruang Tunggu.",
-      "Dukungan Multi-Loket / Multi-Layanan & Reset Antrian Harian.",
-      "Zero-Config: Langsung jalan di browser tanpa install server rumit."
-    ],
-    "featuresEn": [
-      "Automated Web Speech API voice announcer calling ticket & counter numbers.",
-      "Dedicated Fullscreen Queue Monitor Display for waiting room TVs/screens.",
-      "Multi-counter support (Recall, Next, Skip) + instant thermal queue ticket printing.",
-      "Zero-Config real-time broadcast sync right inside your browser."
-    ],
-    "deliverablesEn": [
-      "Complete Digital Queue Web App Source Code (HTML, CSS, JS).",
-      "Quick-launch scripts & setup guide + commercial license."
-    ]
-  },
-  {
-    "id": "prod-17",
-    "title": "Paket Desain Web UI Kit E-Commerce & SaaS Components (HTML/CSS/JS Siap Pakai)",
-    "titleEn": "42 Interactive E-Commerce & SaaS Web UI Components Kit",
-    "categories": [
-      "Desain Web",
-      "Template",
-      "Web App",
-      "JavaScript",
-      "Source Code"
-    ],
-    "price": "Rp 69.000",
-    "oldPrice": "Rp 159.000",
-    "priceUsd": "$12",
-    "oldPriceUsd": "$25",
-    "usdPaymentUrl": "https://buy.polar.sh/polar_cl_VRqwJZZAG3ZbNaW0rRTVaTJkf6Ek3BTgU4p4M0ixPgQ",
-    "paymentUrl": "#checkout-mayar",
-    "demoUrl": "demo/uikit/",
-    "postUrl": "https://asetkode.blogspot.com/2026/11/paket-desain-web-ui-kit-e-commerce-saas_2.html",
-    "version": "v2.0 (Terbaru)",
-    "stack": "HTML5 + CSS3 + Modular JS",
-    "license": "Personal & Komersial (Unlimited Project)",
-    "openMode": "modal",
-    "demoType": "live_frame",
-    "thumbnailUrl": "demo/uikit/screenshot.webp",
-    "summary": "Koleksi 42 komponen desain web interaktif siap copy-paste untuk proyek Toko Online & SaaS (Navigation, Hero CTA, Product Card & Cart, SaaS Pricing Table, Auth/Checkout Forms, Dashboard KPI & Table, hingga FAQ/Modal/Footer) lengkap dengan Token Warna & Dark Mode.",
-    "summaryEn": "42 responsive, copy-paste-ready UI components across 7 categories with CSS design tokens, 4 brand accent presets, Dark/Light mode, and 1-click HTML/CSS code copy.",
-    "features": [
-      "40+ Komponen UI Siap Pakai Tanpa Dependency Berat.",
-      "Sudah Mendukung Dark Mode & Light Mode.",
-      "Mudah Digabung ke Laravel, React, Vue, atau HTML Biasa.",
-      "Struktur CSS Variabel Bersih untuk Ganti Warna Brand dalam Sekejap."
-    ],
-    "featuresEn": [
-      "42 interactive E-Commerce & SaaS components with zero external CSS frameworks.",
-      "Full Dark Mode & Light Mode support powered by clean tokens.css variables.",
-      "Copy-paste snippets ready for React, Vue, Laravel Blade, or plain HTML.",
-      "Includes pricing sliders, multi-step checkouts, modals, toasts, and KPI widgets."
-    ],
-    "deliverablesEn": [
-      "Full Source Code of all 42 Interactive Components (HTML, CSS, JS).",
-      "CSS design tokens file (tokens.css), documentation & Commercial License."
-    ]
-  },
-  {
-    "id": "prod-18",
-    "title": "Program Pembuat Invoice, Penawaran Harga & Kwitansi Bisnis Pro (Cetak PDF & WhatsApp)",
-    "titleEn": "Pro Invoice, Quotation & Business Receipt Generator (A4 PDF Ready)",
-    "categories": [
-      "Aplikasi",
-      "Web App",
-      "Source Code",
-      "JavaScript"
-    ],
-    "price": "Rp 59.000",
-    "oldPrice": "Rp 139.000",
-    "priceUsd": "$9",
-    "oldPriceUsd": "$19",
-    "usdPaymentUrl": "https://buy.polar.sh/polar_cl_ZLlM0fHxXtygcFf7sKv8X3fnYFrRo6BcGwCnG3T9CZg",
-    "paymentUrl": "#checkout-mayar",
-    "demoUrl": "demo/invoice/",
-    "postUrl": "https://asetkode.blogspot.com/2026/11/program-pembuat-invoice-penawaran-harga.html",
-    "version": "v1.0 (Terbaru)",
-    "stack": "HTML5 + CSS3 + Vanilla JS (Zero-Config & Print A4 PDF Ready)",
-    "license": "Personal & Komersial",
-    "openMode": "modal",
-    "demoType": "live_frame",
-    "thumbnailUrl": "demo/invoice/screenshot.webp",
-    "summary": "Aplikasi pembuat Invoice tagihan, Penawaran Harga (Quotation), dan Kwitansi resmi siap cetak A4 PDF yang berjalan langsung di browser tanpa server/XAMPP (Zero-Config). Dilengkapi konverter nominal Terbilang bahasa Indonesia otomatis, hitung PPN 11% & PPh 23 opsional, stempel SVG LUNAS/BELUM LUNAS, konversi Penawaran ke Invoice 1-klik, dan kirim ringkasan tagihan ke WhatsApp.",
-    "summaryEn": "Offline-first invoicing, quotation, and receipt generator with live A4 preview, automatic tax/discount math, SVG Paid stamps, 1-click quote-to-invoice conversion, and CSV export.",
-    "features": [
-      "3 Jenis Dokumen Sekaligus: Invoice, Penawaran Harga (Quotation), dan Kwitansi Resmi.",
-      "Editor & Live Preview Kertas A4 Real-Time lengkap dengan stempel SVG (LUNAS / BELUM LUNAS / DRAFT).",
-      "Terbilang Bahasa Indonesia Otomatis (mis. Sembilan Juta Empat Ratus Tiga Puluh Lima Ribu Rupiah).",
-      "Hitung otomatis multi-baris item, Diskon (% atau Rp), PPN 11%, dan PPh 23 (2%).",
-      "Konversi 1-Klik Penawaran -> Invoice dan Invoice -> Kwitansi Lunas, serta ekspor riwayat ke CSV & Cetak PDF bersih."
-    ],
-    "featuresEn": [
-      "3-in-1 Document Studio: Official Invoices, Price Quotations, and Paid Receipts.",
-      "Real-time A4 Paper Live Preview with SVG stamps (PAID / PENDING / DRAFT).",
-      "Automatic calculation for line items, discounts (% or fixed), VAT/Tax & withholding tax.",
-      "1-click convert Quotation -> Invoice -> Paid Receipt, CSV export & clean A4 PDF print."
-    ],
-    "deliverablesEn": [
-      "100% Open Source HTML5, CSS3, and Vanilla JS code.",
-      "Desktop quick-launcher script + 4 preloaded business sample documents.",
-      "Documentation (PANDUAN.md) & Commercial License (LISENSI.txt)."
-    ]
-  },
-  {
-    "id": "prod-19",
-    "title": "Aplikasi Booking Jadwal, Reservasi Jasa & Manajemen Janji Temu Pelanggan (Klinik / Salon / Bengkel)",
-    "titleEn": "Appointment Booking, Service Reservation & Schedule Manager App",
-    "categories": [
-      "Aplikasi",
-      "Web App",
-      "Source Code",
-      "JavaScript"
-    ],
-    "price": "Rp 79.000",
-    "oldPrice": "Rp 169.000",
-    "priceUsd": "$12",
-    "oldPriceUsd": "$25",
-    "usdPaymentUrl": "https://buy.polar.sh/polar_cl_wKSKcXH0LRfWIacG82TsDM8wyXLGQ9kdxg0D50qKDAr",
-    "paymentUrl": "#checkout-mayar",
-    "demoUrl": "demo/booking/",
-    "postUrl": "https://asetkode.blogspot.com/2026/11/aplikasi-booking-jadwal-reservasi-jasa.html",
-    "version": "v1.0 (Terbaru)",
-    "stack": "HTML5 + CSS3 + Vanilla JS (Anti Double-Booking & .ICS Calendar)",
-    "license": "Personal & Komersial",
-    "openMode": "modal",
-    "demoType": "live_frame",
-    "thumbnailUrl": "demo/booking/screenshot.webp",
-    "summary": "Sistem reservasi online dan manajemen jadwal janji temu pelanggan siap pakai untuk klinik, dokter gigi, barbershop, salon kecantikan, bengkel servis, maupun studio konsultasi. Dilengkapi proteksi anti double-booking per staf/terapis, unduh tiket kalender (.ics), panel admin resepsionis, dan reminder WhatsApp 1-klik.",
-    "summaryEn": "Client booking and appointment dashboard with 4 business presets, anti-double-booking per staff slot, .ICS calendar download, and receptionist analytics.",
-    "features": [
-      "4 Preset Bidang Usaha 1-Klik: Klinik & Dokter Gigi, Barbershop & Salon, Bengkel & Servis, dan Studio Foto/Konsultan.",
-      "Slot Jam Dinamis (09:00–20:00) dengan Proteksi Anti Double-Booking per staf & tanggal.",
-      "Tiket Booking Otomatis (BKG-xxxx) + Unduh File Kalender (.ics) & Konfirmasi WhatsApp.",
-      "Panel Admin Resepsionis lengkap dengan 4 KPI harian, Timeline/Tabel Jadwal, Ubah Status, & Ekspor CSV.",
-      "Dukungan Kelola Layanan & Staf Kustom serta Mode Gelap / Terang."
-    ],
-    "featuresEn": [
-      "4 one-click industry presets (Clinic, Salon/Barbershop, Workshop, Studio/Consulting).",
-      "Dynamic time slots with built-in anti-double-booking validation per specialist & date.",
-      "Automated booking ticket IDs (BKG-xxxx), .ICS calendar download & WhatsApp confirmation.",
-      "Receptionist Admin Panel with 4 daily KPIs, schedule management, and CSV export."
-    ],
-    "deliverablesEn": [
-      "Complete HTML5, CSS3, and Vanilla JS source code with zero dependencies.",
-      "Quick-launch desktop file & pre-seeded booking dataset.",
-      "Documentation & Commercial License."
-    ]
-  },
-  {
-    "id": "prod-20",
-    "title": "Source Code Aplikasi Kasir Laundry Kiloan/Satuan & Pelacakan Status Order + Nota Thermal",
-    "titleEn": "Laundry POS Cashier & 5-Stage Order Tracking + Thermal Receipt",
-    "categories": [
-      "Aplikasi",
-      "Program",
-      "Web App",
-      "JavaScript",
-      "Source Code"
-    ],
-    "price": "Rp 85.000",
-    "oldPrice": "Rp 189.000",
-    "priceUsd": "$15",
-    "oldPriceUsd": "$29",
-    "usdPaymentUrl": "https://buy.polar.sh/polar_cl_BdeXg3PE7hCWsPXe5dqW1xn0kF124WcMAFHP32U4CoS",
-    "paymentUrl": "#checkout-mayar",
-    "demoUrl": "demo/laundry/",
-    "postUrl": "https://asetkode.blogspot.com/2026/11/source-code-aplikasi-kasir-laundry.html",
-    "version": "v1.0 (Terbaru)",
-    "stack": "HTML5 + CSS3 + Vanilla JS (Nota Thermal 58/80mm & Order Tracking)",
-    "license": "Personal & Komersial",
-    "openMode": "modal",
-    "demoType": "live_frame",
-    "thumbnailUrl": "demo/laundry/screenshot.webp",
-    "summary": "Aplikasi kasir khusus usaha laundry kiloan dan satuan (bedcover, sepatu, jas, karpet) lengkap dengan board manajemen produksi 5 tahap, pelacakan status cucian pelanggan real-time, notifikasi WhatsApp 'Cucian Siap Diambil', dan cetak struk nota thermal 58mm/80mm tanpa perlu server.",
-    "summaryEn": "Dedicated laundry POS supporting weight (kg) & per-item orders, 5-stage production Kanban board, customer order tracker, 58/80mm thermal receipts, and CSV reports.",
-    "features": [
-      "Kasir Order Laundry mendukung Kiloan desimal (mis. 2.5 kg) & Satuan dengan 8 paket layanan preset + kustom.",
-      "Pemilih Parfum (Lavender, Ocean Fresh, Sakura), metode Ambil Outlet / Kurir, serta pembayaran Lunas, DP Sebagian, atau Bayar Nanti.",
-      "Live Preview & Cetak Nota Thermal 58mm/80mm lengkap dengan kode pelacakan unik (LDR-xxxx).",
-      "Board Produksi Kanban & Kartu 5 Tahap (Diterima -> Dicuci -> Disetrika -> Siap Diambil -> Selesai) + 1-Klik Notif WA Siap Diambil.",
-      "Halaman Cek Status Pelanggan, KPI Laporan Omzet/Kg/Piutang, & Ekspor CSV."
-    ],
-    "featuresEn": [
-      "Supports decimal weight (kg) and per-piece laundry pricing + custom items.",
-      "Fragrance selector, pickup/delivery mode, and Paid / Partial Deposit / Pay Later states.",
-      "Live 58mm/80mm thermal receipt preview with unique tracking codes (LDR-xxxx).",
-      "5-Stage Kanban production tracker + customer self-lookup portal & CSV export."
-    ],
-    "deliverablesEn": [
-      "100% Open Source HTML5, CSS3, and Vanilla JS Laundry POS code.",
-      "Quick launcher + 6 sample orders preloaded.",
-      "Documentation & Commercial License."
-    ]
-  },
-  {
-    "id": "prod-21",
-    "title": "Template Blogger Ddev NewsPro v2.0 — Portal Berita, Majalah & Media Digital Modern",
-    "titleEn": "Ddev NewsPro v2.0 — Editorial News & Magazine Blogger XML Theme",
-    "categories": [
-      "Template",
-      "Blogger",
-      "Desain Web",
-      "Source Code"
-    ],
-    "price": "Rp 69.000",
-    "oldPrice": "Rp 149.000",
-    "priceUsd": "$12",
-    "oldPriceUsd": "$25",
-    "usdPaymentUrl": "https://buy.polar.sh/polar_cl_44PHmlZPTtfThSutgMq4EtCHItKpWcGhcJLD81x5H89",
-    "paymentUrl": "#checkout-mayar",
-    "demoUrl": "demo/blogger-news/",
-    "postUrl": "https://asetkode.blogspot.com/2026/11/template-blogger-ddev-newspro-v20.html",
-    "version": "v2.0 (Blogger XML v3)",
-    "stack": "Blogger XML v3 + Responsive CSS + JSON Feed & SEO Schema",
-    "license": "Personal & Komersial",
-    "openMode": "modal",
-    "demoType": "live_frame",
-    "thumbnailUrl": "demo/blogger-news/screenshot.webp",
-    "summary": "Template Blogger XML Layouts v3 bergaya editorial untuk portal berita online, majalah digital, maupun blog media teknologi. Dilengkapi Breaking News Ticker otomatis dari feed JSON, layout Hero Headline Majalah 3 kolom, widget Trending/Popular Posts, estimasi waktu baca, Daftar Isi otomatis, Mode Baca Nyaman & Dark Mode, serta Schema JSON-LD NewsArticle.",
-    "summaryEn": "Valid Blogger Layouts v3 XML theme built for news portals and online magazines featuring a breaking news ticker, 3-column editorial hero, auto TOC, Reader Mode, Dark Mode, and NewsArticle Schema.",
-    "features": [
-      "Blogger XML Layouts v3 Asli: mendukung penuh Blogger Theme Designer (<Group>/<Variable>) untuk ubah warna aksen & font tanpa coding.",
-      "Breaking News Ticker & Related Posts Otomatis via JSON Feed Blogger tanpa membebani loading.",
-      "Single Post Editorial Pro: Breadcrumb, Estimasi Waktu Baca, Daftar Isi (#toc) otomatis, Reading Progress Bar, Dropcap, Author Bio, & Tombol Share WA/X/Telegram.",
-      "Mendukung Dark Mode, Mode Baca Nyaman (atur ukuran teks), Sticky Sidebar, dan optimasi SEO NewsArticle + WebSite JSON-LD."
-    ],
-    "featuresEn": [
-      "Native Blogger XML Layouts v3 with full Theme Designer variable support.",
-      "Breaking News ticker & automatic JSON-Feed related posts with fast loading.",
-      "Pro article reading experience: Breadcrumbs, auto Table of Contents, Reading Progress Bar, font resizer, and Dark Mode.",
-      "SEO optimized with NewsArticle & WebSite JSON-LD structured data."
-    ],
-    "deliverablesEn": [
-      "Ready-to-restore Blogger XML Theme (template-blogger-news-pro.xml).",
-      "Offline interactive preview bundle (HTML, CSS, JS) + setup documentation.",
-      "Commercial License (LISENSI.txt)."
-    ]
-  },
-  {
-    "id": "prod-22",
-    "title": "Template Blogger Ddev TokoKu v3 — Toko Online, Katalog Produk & Checkout WhatsApp / Mayar",
-    "titleEn": "Ddev TokoKu v3 — E-Commerce Catalog & Checkout Blogger XML Theme",
-    "categories": [
-      "Template",
-      "Blogger",
-      "Desain Web",
-      "Source Code"
-    ],
-    "price": "Rp 79.000",
-    "oldPrice": "Rp 179.000",
-    "priceUsd": "$12",
-    "oldPriceUsd": "$25",
-    "usdPaymentUrl": "https://buy.polar.sh/polar_cl_w4QUnOE6lNeEh4jBjETTeczHI49cVvYhOxHYT3BYtw0",
-    "paymentUrl": "#checkout-mayar",
-    "demoUrl": "demo/blogger-toko/",
-    "postUrl": "https://asetkode.blogspot.com/2026/11/template-blogger-ddev-tokoku-v3-toko.html",
-    "version": "v3.0 (Blogger XML v3)",
-    "stack": "Blogger XML v3 + Cart Engine + Checkout WhatsApp & Mayar",
-    "license": "Personal & Komersial",
-    "openMode": "modal",
-    "demoType": "live_frame",
-    "thumbnailUrl": "demo/blogger-toko/screenshot.webp",
-    "summary": "Ubah blog Blogger gratis menjadi website toko online profesional tanpa biaya hosting bulanan. Dilengkapi parser postingan pintar (.toko-meta-data & tag singkat harga/coret/stok/varian), hitung diskon otomatis, keranjang belanja persisten (Slide-over Cart Drawer), pilihan kurir ongkir, checkout terformat ke WhatsApp Admin maupun link bayar Mayar/QRIS.",
-    "summaryEn": "Turn Blogger into an online store with zero hosting cost: structured post price/variant parser, persistent cart drawer, automatic discount math, WhatsApp & global checkout support.",
-    "features": [
-      "Parser Postingan Produk Pintar: tulis harga, harga coret, stok, varian rasa/ukuran, & link Mayar langsung di postingan Blogger.",
-      "Keranjang Belanja Real-Time (localStorage) + Slide-over Cart Drawer + Sticky Bottom Cart di HP.",
-      "Checkout Otomatis ke WhatsApp Admin lengkap dengan daftar belanja, varian, alamat, dan opsi kurir (JNE/J&T/Instant/COD) atau tombol Bayar Instan Mayar.",
-      "Hero Promo Flash Sale, Filter Kategori Label, Sortir Harga/Diskon, Dark/Light Mode, dan Schema JSON-LD Store & Product."
-    ],
-    "featuresEn": [
-      "Smart post metadata parser for prices, variants, stock badges, and checkout links.",
-      "Real-time localStorage Shopping Cart Drawer + mobile sticky checkout bar.",
-      "Direct WhatsApp & online gateway checkout flow with shipping & total calculation.",
-      "Flash Sale hero, category label filtering, price/discount sorting & Dark/Light Mode."
-    ],
-    "deliverablesEn": [
-      "Ready-to-upload Blogger XML Store Theme (template-blogger-toko-whatsapp.xml).",
-      "Interactive 10-product offline storefront preview + setup guide.",
-      "Commercial License (LISENSI.txt)."
-    ]
-  },
-  {
-    "id": "prod-23",
-    "title": "Template Blogger Ddev Folio — Portofolio, CV Kreatif & Personal Branding Minimalis",
-    "titleEn": "Ddev Folio — Swiss Minimalist Portfolio & CV Blogger XML Theme",
-    "categories": [
-      "Template",
-      "Blogger",
-      "Desain Web",
-      "Source Code"
-    ],
-    "price": "Rp 55.000",
-    "oldPrice": "Rp 129.000",
-    "priceUsd": "$9",
-    "oldPriceUsd": "$19",
-    "usdPaymentUrl": "https://buy.polar.sh/polar_cl_15xI9cJ7vIVWY90rUlIhjQ4V9yqCRI0DCdDjp3I7vrN",
-    "paymentUrl": "#checkout-mayar",
-    "demoUrl": "demo/blogger-portfolio/",
-    "postUrl": "https://asetkode.blogspot.com/2026/11/template-blogger-ddev-folio-portofolio.html",
-    "version": "v1.0 (Blogger XML v3)",
-    "stack": "Blogger XML v3 + Swiss Minimalist Grid + Dark Mode",
-    "license": "Personal & Komersial",
-    "openMode": "modal",
-    "demoType": "live_frame",
-    "thumbnailUrl": "demo/blogger-portfolio/screenshot.webp",
-    "summary": "Template Blogger bergaya Swiss Editorial Minimalis yang dirancang khusus untuk UI/UX Designer, Web Developer, Freelancer, Fotografer, maupun Konsultan kreatif. Ubah setiap postingan Blogger menjadi halaman Studi Kasus (Case Study) portofolio lengkap, dengan profil Hero, Pengalaman Kerja, Layanan & Tarif, serta formulir kirim brief WhatsApp tanpa perlu membayar hosting tahunan.",
-    "summaryEn": "Editorial Swiss-grid Blogger XML theme for designers, developers, and freelancers with label-based case studies, services & rates, printable CV layout, and Dark Mode.",
-    "features": [
-      "Desain Swiss Editorial High-Craft: tipografi bersih (Space Grotesk + Plus Jakarta Sans + JetBrains Mono) dan dukungan Dark/Light Mode.",
-      "Showcase Karya dengan Filter Label Dinamis (UI/UX Design, Web Development, Branding, Mobile App) & Layout Studi Kasus Detail.",
-      "Widget Tata Letak Editable untuk Hero Status ('Open for Freelance'), Pengalaman & Tech Stack, Paket Layanan, Testimoni, & Kontak.",
-      "Tombol Preview Cetak CV (@media print rapi), Salin Email 1-Klik, Modal Kirim Brief WA, dan JSON-LD Schema Person & CreativeWork."
-    ],
-    "featuresEn": [
-      "Swiss minimalist editorial grid featuring Space Grotesk, Plus Jakarta Sans & Dark Mode.",
-      "Filterable portfolio showcase with rich Case Study layout.",
-      "Editable Blogger Layout widgets for availability status, experience, services & testimonials.",
-      "Clean Printable Resume/CV (@media print), 1-click email copy & Person/CreativeWork SEO Schema."
-    ],
-    "deliverablesEn": [
-      "Ready-to-use Blogger XML Portfolio Theme (template-blogger-portfolio-cv.xml).",
-      "Interactive offline demo featuring 6 case studies + printable CV preview.",
-      "Setup Guide & Commercial License."
-    ]
-  },
-  {
-    "id": "prod-24",
-    "title": "Template Blogger Ddev DocsPro — Dokumentasi Teknis, Tutorial Kode & Blog Developer Pro",
-    "titleEn": "Ddev DocsPro — 3-Column Tech Docs & Developer Blog Blogger XML Theme",
-    "categories": [
-      "Template",
-      "Blogger",
-      "Desain Web",
-      "Source Code"
-    ],
-    "price": "Rp 65.000",
-    "oldPrice": "Rp 145.000",
-    "priceUsd": "$10",
-    "oldPriceUsd": "$22",
-    "usdPaymentUrl": "https://buy.polar.sh/polar_cl_kkGrj135F5UQzt23gUsu1QJxqTqZNTpyEgA7X0iu1GH",
-    "paymentUrl": "#checkout-mayar",
-    "demoUrl": "demo/blogger-docs/",
-    "postUrl": "https://asetkode.blogspot.com/2026/11/template-blogger-ddev-docspro.html",
-    "version": "v1.0 (Blogger XML v3)",
-    "stack": "Blogger XML v3 + 3-Col Docs Layout + Ctrl+K Search",
-    "license": "Personal & Komersial",
-    "openMode": "modal",
-    "demoType": "live_frame",
-    "thumbnailUrl": "demo/blogger-docs/screenshot.webp",
-    "summary": "Template Blogger kelas developer yang terinspirasi Nextra, Mintlify, dan Tailwind Docs. Mengubah Blogger menjadi situs dokumentasi API, knowledge base SaaS, catatan engineering, atau blog tutorial pemrograman profesional dengan layout 3 kolom (Sidebar Grup Collapsible per Label, Konten Artikel + Tombol Salin Kode otomatis, dan Daftar Isi kanan dengan ScrollSpy).",
-    "summaryEn": "Developer-grade 3-column Blogger XML theme featuring collapsible label sidebar, Ctrl+K JSON feed search, copy-code buttons, callout blocks, ScrollSpy TOC, and TechArticle Schema.",
-    "features": [
-      "Layout Dokumentasi 3 Kolom Responsif: Sidebar navigasi otomatis mengelompokkan postingan berdasarkan Label Blogger via JSON Feed.",
-      "Quick Search Modal (Ctrl+K) berbasis feeds JSON Blogger lengkap dengan navigasi keyboard Arrow/Enter/Esc.",
-      "Komponen Penulisan Teknis Siap Pakai: Blok kode dengan tombol Salin Kode otomatis, Callout Info/Tip/Warning, Badge HTTP (GET/POST/PUT/DELETE), & Tabel API.",
-      "Sticky 'Di Halaman Ini' (TOC ScrollSpy) otomatis di kanan + Navigasi Previous/Next Article + Dark/Light Mode + Schema TechArticle JSON-LD."
-    ],
-    "featuresEn": [
-      "Responsive 3-column docs layout auto-grouping Blogger posts by Label via JSON Feed.",
-      "Fast Ctrl+K keyboard Search Modal across all articles and endpoints.",
-      "Developer Markdown components: Copyable Code Blocks, Callouts, HTTP Method Badges & API Tables.",
-      "Sticky right-hand On-This-Page TOC ScrollSpy + Prev/Next navigation + Dark Mode."
-    ],
-    "deliverablesEn": [
-      "Ready-to-use Blogger XML Docs Theme (template-blogger-tech-docs.xml).",
-      "Interactive offline preview with 7 API docs articles & Ctrl+K search.",
-      "Setup Documentation & Commercial License."
-    ]
-  },
-  {
-    "id": "prod-25",
-    "title": "Website Agen Travel & Booking Wisata (NusantaraVoyage Pro)",
-    "titleEn": "Travel Agency & Tour Booking Platform (NusantaraVoyage Pro)",
-    "categories": [
-      "Web App",
-      "Template",
-      "Desain Web",
-      "JavaScript",
-      "Source Code"
-    ],
-    "price": "Rp 149.000",
-    "oldPrice": "Rp 329.000",
-    "priceUsd": "$22",
-    "oldPriceUsd": "$45",
-    "usdPaymentUrl": "https://buy.polar.sh/polar_cl_HRtWl54mhw3A9C4spSr2P6NBLB9Pbc1XQ0C0C40Y4se",
-    "paymentUrl": "#checkout-mayar",
-    "demoUrl": "demo/travel/",
-    "postUrl": "https://asetkode.blogspot.com/",
-    "version": "v1.0 (Offline Booking + E-Voucher)",
-    "stack": "HTML5 + CSS3 + Vanilla JS (47 Vector SVG Icons)",
-    "license": "Personal & Komersial",
-    "openMode": "modal",
-    "demoType": "live_frame",
-    "thumbnailUrl": "demo/travel/screenshot.webp",
-    "summary": "Platform website agen travel & sistem reservasi paket wisata siap pakai dengan 8 paket destinasi unggulan, kalkulator biaya otomatis, E-Voucher verifikasi anti-palsu (kode tanda tangan VRF-), integrasi WhatsApp, serta Admin Panel pengelola paket & pesanan ber-PIN keamanan.",
-    "summaryEn": "Production-ready tour & travel agency storefront featuring 8 illustrated tour packages, dynamic pax & date booking calculator, tamper-evident VRF E-Vouchers, WhatsApp checkout, and PIN-protected Admin Panel.",
-    "features": [
-      "Booking Engine Interaktif 8 Paket Wisata: Filter destinasi/kategori, validasi kuota tanggal tersedia, & hitung total biaya peserta otomatis.",
-      "E-Voucher Anti-Pemalsuan (VRF Signature) & Cetak Struk Siap Print untuk verifikasi tamu di lokasi penjemputan.",
-      "Admin Panel Terproteksi PIN Keamanan (123456) untuk kelola daftar paket wisata, harga, kuota tanggal, & status reservasi.",
-      "100% Offline-First + 47 Ikon Vektor SVG Presisi & Dukungan Dwibahasa Otomatis (?lang=en) tanpa ketergantungan server."
-    ],
-    "featuresEn": [
-      "Interactive Booking Engine with 8 curated tour packages, real-time pax pricing & sold-out date guards.",
-      "Tamper-evident VRF E-Voucher generator with printable confirmation pass & WhatsApp booking relay.",
-      "PIN-gated Admin Dashboard for managing tours, departures, pricing, and customer bookings.",
-      "100% Offline-First architecture with crisp custom SVG illustrations, zero external CDN dependencies & ?lang=en support."
-    ],
-    "deliverablesEn": [
-      "Complete Unlocked HTML/CSS/JS Travel Agency Source Code + Batch Launcher.",
-      "Preloaded 8 Tour Packages & Tamper-Evident E-Voucher System.",
-      "Bilingual Setup Guide (EN + ID) & Commercial License."
-    ]
-  },
-  {
-    "id": "prod-26",
-    "title": "Sistem HRIS, Absensi, Cuti & Payroll Karyawan (KaryaHR Pro Laravel 12)",
-    "titleEn": "Enterprise HRIS, Attendance, Leave & Payroll System (Laravel 12 MVC)",
-    "categories": [
-      "Web App",
-      "PHP",
-      "Laravel",
-      "Source Code"
-    ],
-    "price": "Rp 189.000",
-    "oldPrice": "Rp 449.000",
-    "priceUsd": "$29",
-    "oldPriceUsd": "$59",
-    "usdPaymentUrl": "https://buy.polar.sh/polar_cl_yDiCmcxEiVb15GOLipwKRIMLHWZSuPjZihApg32DLlC",
-    "paymentUrl": "#checkout-mayar",
-    "demoUrl": "demo/laravel-hris/",
-    "postUrl": "https://asetkode.blogspot.com/",
-    "version": "v1.0 (Laravel 12 + SQLite & MySQL)",
-    "stack": "Laravel 12 (PHP 8.2) + Eloquent ORM + Blade + SQLite/MySQL",
-    "license": "Personal & Komersial",
-    "openMode": "modal",
-    "demoType": "live_frame",
-    "thumbnailUrl": "demo/laravel-hris/screenshot.webp",
-    "summary": "Aplikasi web HRIS & penggajian berbasis framework Laravel 12 MVC asli (bukan PHP biasa). Lengkap dengan Multi-Role Auth (Admin HR, Manager, Karyawan), Direktori Departemen & Karyawan, Check-In/Out Absensi + Ekspor CSV Excel, Workflow Persetujuan Cuti Anti-Double Approve, serta Mesin Hitung Payroll Server-Side & Cetak Slip Gaji A4 bertanda tangan HMAC VRF-.",
-    "summaryEn": "Production-grade Laravel 12 MVC HRIS & Payroll application featuring Role-Based Access Control (Admin HR, Manager, Employee), Department & Staff CRUD, Daily Attendance Check-In/Out with UTF-8 BOM CSV export, Leave Balance Approval Workflow, and Server-Side Payroll Engine with printable VRF-verified Pay Slips.",
-    "features": [
-      "Framework Laravel 12 Asli (Migrations, Eloquent ORM, Middleware Role RBAC, & 5 PHPUnit Feature Tests LOLOS).",
-      "Keamanan Anti-Fraud: Hitung gaji, lembur, denda telat, BPJS 2%, PPh21, & checksum VRF- dihitung penuh di Server Laravel.",
-      "SQLite Pre-Seeded Siap Klik (Buka_Aplikasi_Laravel.bat + vendor/ lengkap) + database.sql siap impor ke MySQL XAMPP/cPanel.",
-      "Absensi Harian Check-In/Out, Pengajuan & Approval Cuti (saldo otomatis berkurang), & Cetak Slip Gaji A4."
-    ],
-    "featuresEn": [
-      "Authentic Laravel 12 MVC Architecture with Migrations, Eloquent ORM, Role Middleware & passing PHPUnit Feature Tests.",
-      "Anti-Fraud Server-Side Payroll Engine calculating late penalties, 2% BPJS, income tax & HMAC VRF- slip codes.",
-      "Zero-Friction Pre-Seeded SQLite + included vendor/ dependencies plus MySQL database.sql schema for cPanel/VPS.",
-      "Daily Check-In/Out Attendance, Leave Balance Approval Workflow, Excel UTF-8 BOM CSV Export & Printable A4 Pay Slips."
-    ],
-    "deliverablesEn": [
-      "Complete Laravel 12 Source Code + Vendor Dependencies + Pre-Seeded SQLite DB.",
-      "MySQL database.sql Schema + PHPUnit Feature Tests + 1-Click Windows Launcher.",
-      "Bilingual Setup Guide (EN + ID) & Commercial License."
-    ]
-  },
-  {
-    "id": "prod-27",
-    "title": "Aplikasi Manajemen Kost, Kontrakan & Properti Sewa (Ddev KostPro v1.0)",
-    "titleEn": "Boarding House & Rental Property Management Web App (Ddev KostPro)",
-    "categories": [
-      "Web App",
-      "JavaScript",
-      "Source Code"
-    ],
-    "price": "Rp 89.000",
-    "oldPrice": "Rp 199.000",
-    "priceUsd": "$15",
-    "oldPriceUsd": "$29",
-    "usdPaymentUrl": "https://buy.polar.sh/polar_cl_iMGvuvgVLCwNJ1w3N8MUektgZXpJjtsecCoFf4DynQE",
-    "paymentUrl": "#checkout-mayar",
-    "demoUrl": "demo/kost/",
-    "postUrl": "https://asetkode.blogspot.com/",
-    "version": "v1.0 (Zero-Config Offline + Excel .xls)",
-    "stack": "HTML5 + CSS3 + Vanilla JS (Offline-First Zero-Config + Multi-Sheet Excel)",
-    "license": "Personal & Komersial",
-    "openMode": "modal",
-    "demoType": "live_frame",
-    "thumbnailUrl": "demo/kost/screenshot.webp",
-    "summary": "Aplikasi manajemen kost, kontrakan, dan properti sewa 100% offline-ready tanpa server rumit (Zero-Config). Dilengkapi denah unit kamar (Terisi/Kosong/Telat/Perbaikan), alur Check-In & Check-Out penghitung pengembalian deposit, generator tagihan massal + kalkulator meteran listrik (kWh) & air (m3), kwitansi PDF bertanda verifikasi VRF-, buku kas pengeluaran & ekspor Excel multi-sheet, PIN Admin, serta Portal Cek Tagihan Penghuni Read-Only.",
-    "summaryEn": "100% offline-ready Zero-Config HTML/CSS/JS boarding house and rental property management app featuring interactive room grid, Check-In & Check-Out security deposit refund calculator, one-click monthly billing with electric (kWh) & water (m3) meter tracking, printable VRF-verified receipts, cashbook & multi-sheet Excel export, Admin PIN security gate, and read-only Tenant Self-Check Portal.",
-    "features": [
-      "Zero-Config 100% Offline: Klik 2x Buka_Aplikasi_Kost.bat langsung jalan di browser tanpa install XAMPP/MySQL.",
-      "Denah & CRUD Kamar + Check-In/Out otomatis menghitung sisa pengembalian atau kekurangan deposit.",
-      "Tagihan Massal 1-Klik & Kalkulator Meteran Listrik (kWh) / Air (m3) anti-nilai minus + denda keterlambatan.",
-      "Kwitansi A4/A5 (@media print) bertanda VRF-, Ekspor CSV UTF-8 BOM & Workbook Excel Multi-Sheet (.xls), PIN Admin, serta Portal Cek Tagihan Penghuni."
-    ],
-    "featuresEn": [
-      "100% Offline Zero-Config Web App: double-click index.html / .bat launcher with zero server setup & full EN/ID UI + Dark Mode.",
-      "Interactive Room Floorplan + Check-In / Check-Out flow with automated unpaid bill & damage deposit deduction.",
-      "1-Click Monthly Billing Generator & Utility Meter Calculator (kWh electricity + m3 water) with negative-usage guards.",
-      "Printable VRF-verified Receipts, UTF-8 BOM CSV & Multi-Sheet Excel (.xls) Export, Admin PIN Lock, & Read-Only Tenant Portal."
-    ],
-    "deliverablesEn": [
-      "100% Unencrypted Source Code (HTML5, CSS3, Vanilla JS) + 1-Click Desktop Launcher.",
-      "Multi-Sheet Excel Workbook Exporter & JSON Backup/Restore System.",
-      "Bilingual Setup Guide (EN + ID) & Unlimited Commercial Property/Client License."
-    ]
-  },
-  {
-    "id": "prod-28",
-    "title": "Aplikasi Kasir Resto, Manajemen Meja & Kitchen Display (Ddev RestoPOS v1.0)",
-    "titleEn": "Restaurant POS, Table & Kitchen Display App (Ddev RestoPOS)",
-    "categories": [
-      "Web App",
-      "JavaScript",
-      "Source Code"
-    ],
-    "price": "Rp 99.000",
-    "oldPrice": "Rp 229.000",
-    "priceUsd": "$15",
-    "oldPriceUsd": "$29",
-    "usdPaymentUrl": "https://buy.polar.sh/polar_cl_6DIkTIXsVF7gbwhpjNA0OmG3Lb2moDcWgYeK61B5SVc",
-    "paymentUrl": "#checkout-mayar",
-    "demoUrl": "demo/resto/",
-    "postUrl": "https://asetkode.blogspot.com/",
-    "version": "v1.0 (Zero-Config POS + KDS + Excel .xls)",
-    "stack": "HTML5 + CSS3 + Vanilla JS (Offline POS + Kitchen Display + Thermal Print)",
-    "license": "Personal & Komersial",
-    "openMode": "modal",
-    "demoType": "live_frame",
-    "thumbnailUrl": "demo/resto/screenshot.webp",
-    "summary": "Aplikasi kasir restoran & kafe lengkap 100% offline-ready (Zero-Config). Mendukung mode Dine-In (Open Bill Meja), Takeaway & Ojol, denah & pindah meja, Kartu QR Menu Self-Order pelanggan, Layar Dapur KDS (Stasiun Dapur & Bar), Split Bill bagi rata, cetak struk thermal 58mm/80mm bertanda verifikasi VRF-, laporan shift, ekspor Excel multi-sheet, serta PIN Keamanan Admin.",
-    "summaryEn": "100% offline-ready Zero-Config Restaurant & Cafe POS featuring Dine-In Open Bills, Takeaway & Delivery modes, interactive Table Floorplan with Table Move & QR Self-Order Menu, station-filtered Kitchen Display (KDS), Split Bill, 58mm/80mm VRF-verified thermal receipts, Shift Close reports, Multi-Sheet Excel export, & Admin PIN anti-fraud protection.",
-    "features": [
-      "POS F&B Lengkap: Dine-In Open Bill Meja, Takeaway & Ojol + catatan dapur per item + stok habis (86).",
-      "Denah Meja, Pindah Meja, & Mode Menu QR Pelanggan (?table=M-01&mode=menu) otomatis terkunci tanpa akses admin.",
-      "Layar Dapur (KDS) real-time: pisah Stasiun Dapur Makanan & Bar Minuman (Antrean -> Dimasak -> Siap).",
-      "Anti-Fraud Kasir & Keuangan: Split Bill, Struk Thermal 58/80mm bertanda VRF-, Workbook Excel (.xls), & PIN Admin wajib untuk void item dapur."
-    ],
-    "featuresEn": [
-      "Complete F&B POS: Dine-In Open Table Bills, Takeaway & Delivery + per-item kitchen notes & 86 out-of-stock guards.",
-      "Table Floorplan, Move Table & Read-Only Guest QR Self-Order Menu (?table=M-01&mode=menu) locked cleanly from admin actions.",
-      "Real-Time Kitchen Display (KDS): separate Kitchen Food & Bar stations with Queue -> Cooking -> Ready stage flow.",
-      "Cashier Anti-Fraud & Reporting: Split Bill, 58/80mm VRF- Thermal Receipts, Multi-Sheet Excel (.xls), & Admin PIN lock for sent-item voids."
-    ],
-    "deliverablesEn": [
-      "100% Unencrypted Source Code (HTML5, CSS3, Vanilla JS) + 1-Click Windows Launcher.",
-      "Shift Close Print Report + CSV UTF-8 BOM & Multi-Sheet Excel (.xls) Exporter.",
-      "Bilingual Setup Guide (EN + ID) & Unlimited Commercial Cafe/Client License."
-    ]
-  }
-];
+const FALLBACK_PRODUCTS = [];
 
 const CATALOG_PAGE_SIZE = 20;
 let productsState = [...FALLBACK_PRODUCTS];
@@ -1514,11 +271,21 @@ window.__asetkodeBloggerCallback = function (data) {
 };
 
 function syncFromBloggerCloud() {
+  const readyCount = getReadyCatalogBase().length;
+  const statusEl = document.getElementById('catalogStatusText');
+  if (statusEl) {
+    statusEl.textContent = readyCount === 0
+      ? (currentLocale === 'en' ? 'Clean catalog — Product #1 launching soon' : 'Katalog bersih — Produk #1 segera dirilis')
+      : (currentLocale === 'en'
+        ? `Catalog Ready (${readyCount} curated apps ready to download)`
+        : `Katalog Siap (${readyCount} produk unggulan siap diunduh)`);
+  }
+  if (!SITE_CONFIG.enableBloggerSync) return;
+
   const script = document.createElement('script');
   script.src = `${BLOGGER_ORIGIN}/feeds/posts/default?alt=json-in-script&max-results=50&callback=__asetkodeBloggerCallback`;
   script.async = true;
   script.onerror = () => {
-    const statusEl = document.getElementById('catalogStatusText');
     if (statusEl) {
       statusEl.textContent = currentLocale === 'en'
         ? `Catalog Ready (${productsState.length} curated apps ready to download)`
@@ -1610,13 +377,24 @@ function renderProductsGrid() {
 
   if (list.length === 0) {
     const isEnEmpty = currentLocale === 'en';
-    grid.innerHTML = `
-      <div style="grid-column: 1 / -1; text-align:center; padding:56px 20px; background:var(--bg-surface); border:1px dashed var(--border-strong); border-radius:16px;">
-        <h3 style="font-size:1.1rem; font-weight:800; margin-bottom:6px;">${isEnEmpty ? 'No Products Found' : 'Produk Tidak Ditemukan'}</h3>
-        <p style="font-size:0.86rem; color:var(--text-secondary); margin-bottom:16px;">${isEnEmpty ? 'Try another search keyword or show all categories.' : 'Coba gunakan kata kunci lain atau tampilkan semua kategori.'}</p>
-        <button type="button" class="btn btn-primary" data-act="reset-filter">${isEnEmpty ? 'Show All Products' : 'Tampilkan Semua Karya'}</button>
-      </div>
-    `;
+    const isCatalogEmpty = getReadyCatalogBase().length === 0;
+    if (isCatalogEmpty) {
+      grid.innerHTML = `
+        <div style="grid-column: 1 / -1; text-align:center; padding:64px 24px; background:var(--bg-surface); border:1px dashed var(--border-strong); border-radius:16px;">
+          <span class="brand-badge" style="margin-bottom:12px; display:inline-block;">${isEnEmpty ? 'REBUILDING FROM #1' : 'REBUILD DARI #1'}</span>
+          <h3 style="font-size:1.15rem; font-weight:800; margin-bottom:8px;">${isEnEmpty ? 'Product #1 Launching Soon' : 'Produk #1 Segera Dirilis'}</h3>
+          <p style="font-size:0.88rem; color:var(--text-secondary); max-width:480px; margin:0 auto;">${isEnEmpty ? 'The catalog has been reset to rebuild every product from scratch with strict UI/UX craft and verified functionality.' : 'Katalog sedang disusun ulang dari awal untuk menghadirkan produk dengan standar UI/UX rapi dan fungsionalitas teruji.'}</p>
+        </div>
+      `;
+    } else {
+      grid.innerHTML = `
+        <div style="grid-column: 1 / -1; text-align:center; padding:56px 20px; background:var(--bg-surface); border:1px dashed var(--border-strong); border-radius:16px;">
+          <h3 style="font-size:1.1rem; font-weight:800; margin-bottom:6px;">${isEnEmpty ? 'No Products Found' : 'Produk Tidak Ditemukan'}</h3>
+          <p style="font-size:0.86rem; color:var(--text-secondary); margin-bottom:16px;">${isEnEmpty ? 'Try another search keyword or show all categories.' : 'Coba gunakan kata kunci lain atau tampilkan semua kategori.'}</p>
+          <button type="button" class="btn btn-primary" data-act="reset-filter">${isEnEmpty ? 'Show All Products' : 'Tampilkan Semua Karya'}</button>
+        </div>
+      `;
+    }
     renderCatalogPagination(0, 1, 0, 0);
     return;
   }
@@ -1841,7 +619,7 @@ window.goToCatalogPage = function (pageNum) {
   if (kat) kat.scrollIntoView({ behavior: 'smooth', block: 'start' });
 };
 
-const FEATURED_CAROUSEL_IDS = ['prod-28', 'prod-27', 'prod-26', 'prod-25', 'prod-1', 'prod-4', 'prod-19', 'prod-18', 'prod-20', 'prod-16'];
+const FEATURED_CAROUSEL_IDS = [];
 let spotlightPicks = [];
 let spotlightActiveIdx = 0;
 
@@ -1861,7 +639,14 @@ function renderSpotlightSlide(animate = false) {
   const slideEl = document.getElementById('spotlightSlide');
   const dotsEl = document.getElementById('spotlightDots');
   const counterEl = document.getElementById('carouselCounter');
-  if (!slideEl || !spotlightPicks.length) return;
+  const wrapEl = document.getElementById('spotlightSectionWrap');
+  if (wrapEl) wrapEl.style.display = spotlightPicks.length ? '' : 'none';
+  if (!slideEl || !spotlightPicks.length) {
+    if (slideEl) slideEl.innerHTML = '';
+    if (dotsEl) dotsEl.innerHTML = '';
+    if (counterEl) counterEl.textContent = '00 / 00';
+    return;
+  }
 
   const total = spotlightPicks.length;
   spotlightActiveIdx = ((spotlightActiveIdx % total) + total) % total;
@@ -3026,21 +1811,28 @@ function applyStorefrontLocaleUI() {
   const searchInput = document.getElementById('searchInput');
   if (searchInput) searchInput.placeholder = isEn ? 'Search POS, travel, PHP, Python...' : 'Cari kasir, travel, python...';
 
-  const navLinks = document.querySelectorAll('.nav-menu a');
-  if (navLinks[0]) navLinks[0].textContent = isEn ? 'Catalog' : 'Katalog';
-  if (navLinks[1]) navLinks[1].textContent = isEn ? 'How to Buy' : 'Cara Order';
-  if (navLinks[2]) {
-    const freeLbl = navLinks[2].querySelector('.nav-free-text');
+  const navCatalog = document.querySelector('.nav-menu a[href="#katalog"]');
+  if (navCatalog) navCatalog.textContent = isEn ? 'Catalog' : 'Katalog';
+  const navOrder = document.querySelector('.nav-menu a[href="#cara-order"]');
+  if (navOrder) navOrder.textContent = isEn ? 'How to Buy' : 'Cara Order';
+  const navFree = document.querySelector('.nav-menu a[href*="free/"]');
+  if (navFree) {
+    const freeLbl = navFree.querySelector('.nav-free-text');
     if (freeLbl) freeLbl.textContent = isEn ? 'Free' : 'Gratis';
-    else navLinks[2].textContent = isEn ? 'Free' : 'Gratis';
-    navLinks[2].setAttribute('href', resolveStoreAssetUrl('free/') + (isEn ? '?lang=en' : ''));
+    else navFree.textContent = isEn ? 'Free' : 'Gratis';
+    navFree.setAttribute('href', resolveStoreAssetUrl('free/') + (isEn ? '?lang=en' : ''));
   }
 
   const cartSpan = document.querySelector('#openCartBtn span:not(.cart-count-pill)');
   if (cartSpan) cartSpan.textContent = isEn ? 'Cart' : 'Keranjang';
 
+  const appCount = Array.isArray(SITE_CONFIG.readyIds) ? SITE_CONFIG.readyIds.length : 0;
   const heroStatusText = document.getElementById('heroStatusText');
-  if (heroStatusText) heroStatusText.textContent = isEn ? 'Try Live Demo in Browser • Instant Polar.sh Card / PayPal + .ZIP' : 'Coba Live Demo • Checkout QRIS & Kirim .ZIP Otomatis';
+  if (heroStatusText) {
+    heroStatusText.textContent = appCount === 0
+      ? (isEn ? 'Rebuilt from Scratch • Zero AI-Slop • Tested Craft' : 'Dibangun Ulang dari Nol • Zero AI-Slop • Kualitas Teruji')
+      : (isEn ? 'Try Live Demo in Browser • Instant Polar.sh Card / PayPal + .ZIP' : 'Coba Live Demo • Checkout QRIS & Kirim .ZIP Otomatis');
+  }
 
   setLocalizedInner(
     document.querySelector('.hero-title'),
@@ -3050,16 +1842,20 @@ function applyStorefrontLocaleUI() {
   setLocalizedInner(
     document.querySelector('.hero-desc'),
     isEn,
-    'Test every <strong>interactive Live Demo</strong> directly in your browser. 100% unencrypted source code, pay once with zero subscriptions, and download the complete <code>.ZIP</code> package.'
+    appCount === 0
+      ? 'Catalog is being rebuilt cleanly from <strong>Product #1</strong> with strict UI/UX standards and verified bug-free functionality.'
+      : 'Test every <strong>interactive Live Demo</strong> directly in your browser. 100% unencrypted source code, pay once with zero subscriptions, and download the complete <code>.ZIP</code> package.'
   );
-  const heroCtas = document.querySelectorAll('.hero-cta-row a');
-  if (heroCtas[0]) heroCtas[0].textContent = isEn ? 'Browse All Products →' : 'Lihat Semua Produk →';
-  if (heroCtas[1]) {
-    const heroFreeTxt = heroCtas[1].querySelector('.hero-free-text');
-    if (heroFreeTxt) heroFreeTxt.textContent = isEn ? '12 Free Products (MIT)' : '12 Produk Gratis (MIT)';
-    heroCtas[1].setAttribute('href', resolveStoreAssetUrl('free/') + (isEn ? '?lang=en' : ''));
+  const heroCatalogCta = document.querySelector('.hero-cta-row a[href="#katalog"]');
+  if (heroCatalogCta) heroCatalogCta.textContent = isEn ? (appCount === 0 ? 'View Catalog →' : 'Browse All Products →') : (appCount === 0 ? 'Lihat Katalog →' : 'Lihat Semua Produk →');
+  const heroFreeCta = document.querySelector('.hero-cta-row a[href*="free/"]');
+  if (heroFreeCta) {
+    const heroFreeTxt = heroFreeCta.querySelector('.hero-free-text');
+    if (heroFreeTxt) heroFreeTxt.textContent = isEn ? 'Free Products (MIT)' : 'Produk Gratis (MIT)';
+    heroFreeCta.setAttribute('href', resolveStoreAssetUrl('free/') + (isEn ? '?lang=en' : ''));
   }
-  if (heroCtas[2]) heroCtas[2].textContent = isEn ? 'How to Buy →' : 'Cara Order →';
+  const heroOrderCta = document.querySelector('.hero-cta-row a[href="#cara-order"]');
+  if (heroOrderCta) heroOrderCta.textContent = isEn ? 'How to Buy →' : 'Cara Order →';
 
   const openPill = document.getElementById('catalogOpenPill');
   const co1 = document.getElementById('coStat1');
@@ -3067,8 +1863,11 @@ function applyStorefrontLocaleUI() {
   const co2 = document.getElementById('coStat2');
   const co3 = document.getElementById('coStat3');
   const coFreeLink = document.getElementById('coStatFreeLink');
-  const appCount = (SITE_CONFIG.readyIds && SITE_CONFIG.readyIds.length) || 28;
-  if (openPill) openPill.textContent = isEn ? ('OFFICIAL CATALOG • ' + appCount + ' PRO APPS') : ('KATALOG RESMI • ' + appCount + ' APLIKASI PRO');
+  if (openPill) {
+    openPill.textContent = appCount === 0
+      ? (isEn ? 'NEW CATALOG • PRODUCT #1 SOON' : 'KATALOG BARU • PRODUK #1 SEGERA HADIR')
+      : (isEn ? ('OFFICIAL CATALOG • ' + appCount + ' PRO APPS') : ('KATALOG RESMI • ' + appCount + ' APLIKASI PRO'));
+  }
   if (co1) co1.textContent = isEn ? 'Ready-to-Run Apps' : 'Aplikasi Siap Pakai';
   if (coP) coP.textContent = isEn ? '$7+ USD' : 'Rp 39rb+';
   if (co2) co2.textContent = isEn ? 'One-Time License' : 'Sekali Bayar Selamanya';
@@ -3202,8 +2001,11 @@ function applyStorefrontLocaleUI() {
   });
 
   const statusEl = document.getElementById('catalogStatusText');
-  if (statusEl && statusEl.textContent) {
-    if (isEn && statusEl.textContent.indexOf('asetkode.blogspot.com') !== -1) {
+  if (statusEl) {
+    const readyCount = getReadyCatalogBase().length;
+    if (readyCount === 0) {
+      statusEl.textContent = isEn ? 'Clean catalog — Product #1 launching soon' : 'Katalog bersih — Produk #1 segera dirilis';
+    } else if (isEn && statusEl.textContent.indexOf('asetkode.blogspot.com') !== -1) {
       statusEl.textContent = `Live Synced with asetkode.blogspot.com (${productsState.length} active products)`;
     } else if (!isEn && statusEl.textContent.indexOf('Live Synced') !== -1) {
       statusEl.textContent = `Terhubung Live dengan asetkode.blogspot.com (${productsState.length} produk aktif)`;

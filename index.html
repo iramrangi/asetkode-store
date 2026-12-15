@@ -36,7 +36,6 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preload" as="image" href="demo/resto/thumb-480.webp" imagesrcset="demo/resto/thumb-480.webp 480w, demo/resto/screenshot.webp 960w" imagesizes="(max-width: 640px) 92vw, 560px" fetchpriority="high" />
   <link id="gfontLink" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=optional" rel="stylesheet" media="print" />
   <link rel="stylesheet" href="styles.css?v=20261216a" />
   <!-- HIGH-RES SQUARE FAVICON (DDEV KIT) -->
@@ -72,11 +71,6 @@
       <nav class="nav-menu">
         <a href="#katalog">Katalog</a>
         <a href="#cara-order">Cara Order</a>
-        <a href="free/" class="nav-free-btn">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
-          <span class="nav-free-text">Gratis</span>
-          <span class="nav-free-count">12</span>
-        </a>
         <a href="https://asetkode.blogspot.com/" target="_blank" rel="noopener" data-blogger-link>Blog ↗</a>
       </nav>
 
@@ -122,9 +116,9 @@
       <div class="status-pill">
         <span class="status-pill-badge">
           <span class="pulse-dot"></span>
-          <span id="catalogOpenPill">KATALOG RESMI &bull; 28 APLIKASI PRO</span>
+          <span id="catalogOpenPill">KATALOG BARU &bull; PRODUK #1 SEGERA HADIR</span>
         </span>
-        <span id="heroStatusText">Coba Live Demo &bull; Checkout QRIS &amp; Kirim .ZIP Otomatis</span>
+        <span id="heroStatusText">Dibangun Ulang dari Nol &bull; Zero AI-Slop &bull; Kualitas Teruji</span>
       </div>
 
       <h1 class="hero-title">
@@ -132,57 +126,24 @@
       </h1>
 
       <p class="hero-desc">
-        Coba <strong>Live Demo interaktif langsung di browser</strong>. Kode sumber terbuka 100% tanpa enkripsi, beli sekali tanpa langganan, dan terima file <code>.ZIP</code> lengkap.
+        Koleksi produk sedang disusun ulang mulai dari <strong>Produk #1</strong> dengan standar UI/UX dan fungsionalitas ketat tanpa bug.
       </p>
 
       <div class="hero-cta-row">
-        <a href="#katalog" class="btn btn-primary">Lihat Semua Produk →</a>
-        <a href="free/" class="btn btn-free-hero">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
-          <span class="hero-free-text">12 Produk Gratis (MIT)</span>
-        </a>
+        <a href="#katalog" class="btn btn-primary">Lihat Katalog →</a>
         <a href="#cara-order" class="hero-text-link">Cara Order →</a>
       </div>
     </div>
   </section>
 
   <!-- FEATURED PRODUCT SPOTLIGHT SLIDER -->
-  <section class="container spotlight-section-wrap">
+  <section class="container spotlight-section-wrap" id="spotlightSectionWrap" style="display:none;">
     <div class="spotlight-showcase" id="featuredCarouselSection">
-      <div class="spotlight-slide" id="spotlightSlide" data-spot-key="prod-28|id">
-        <button type="button" class="spotlight-media" data-act="open-demo" data-id="prod-28" aria-label="Web App: Preview Live Demo Aplikasi Kasir Resto, Manajemen Meja &amp; Kitchen Display (Ddev RestoPOS v1.0)">
-          <img src="demo/resto/thumb-480.webp" srcset="demo/resto/thumb-480.webp 480w, demo/resto/screenshot.webp 960w" sizes="(max-width: 640px) 92vw, 560px" alt="Aplikasi Kasir Resto, Manajemen Meja &amp; Kitchen Display (Ddev RestoPOS v1.0)" width="480" height="300" loading="eager" fetchpriority="high" decoding="async" />
-        </button>
-        <div class="spotlight-content">
-          <div class="spotlight-eyebrow">
-            <span class="spotlight-pill is-new">RILIS TERBARU</span>
-            <span class="spotlight-stack">HTML5 + CSS3 + Vanilla JS (Offline POS + KDS + Print)</span>
-          </div>
-          <h2 class="spotlight-title"><button type="button" class="title-link-btn" data-act="open-detail" data-id="prod-28">Aplikasi Kasir Resto, Manajemen Meja &amp; Kitchen Display (Ddev RestoPOS v1.0)</button></h2>
-          <p class="spotlight-desc">Aplikasi kasir restoran &amp; kafe lengkap 100% offline-ready (Zero-Config). Mendukung Dine-In Open Bill Meja, Takeaway &amp; Ojol, denah &amp; pindah meja, Menu QR Self-Order pelanggan, Layar Dapur KDS (Dapur &amp; Bar), Split Bill, cetak struk thermal 58/80mm VRF-, laporan shift, &amp; PIN Keamanan Admin.</p>
-          <div class="spotlight-metrics">
-            <div>
-              <div class="spotlight-metric-val is-price"><span>Rp 99.000</span><span class="spotlight-old-price">Rp 229.000</span></div>
-              <div class="spotlight-metric-lbl">Sekali Bayar &bull; Hemat 57%</div>
-            </div>
-            <div>
-              <div class="spotlight-metric-val">100% Open Code</div>
-              <div class="spotlight-metric-lbl">File .ZIP Lengkap &amp; Live Demo</div>
-            </div>
-          </div>
-          <div class="spotlight-actions">
-            <button type="button" class="spotlight-btn-demo" data-act="open-demo" data-id="prod-28">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-              <span>Preview Live Demo</span>
-            </button>
-            <button type="button" class="spotlight-btn-buy" data-act="buy" data-id="prod-28">Beli Source Code</button>
-          </div>
-        </div>
-      </div>
+      <div class="spotlight-slide" id="spotlightSlide"></div>
       <div class="spotlight-bar">
-        <div class="spotlight-dots" id="spotlightDots" role="tablist" aria-label="Pilih produk sorotan"><button type="button" role="tab" class="s-dot active" data-idx="0" aria-label="Slide 1" aria-selected="true"></button></div>
+        <div class="spotlight-dots" id="spotlightDots" role="tablist" aria-label="Pilih produk sorotan"></div>
         <div class="carousel-nav">
-          <span class="carousel-counter" id="carouselCounter">01 / 10</span>
+          <span class="carousel-counter" id="carouselCounter">00 / 00</span>
           <button type="button" class="carousel-arrow" id="carouselPrevBtn" aria-label="Produk Sebelumnya">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
           </button>
@@ -214,7 +175,7 @@
     <div class="toolbar-row">
       <div class="sync-status">
         <span class="pulse-dot"></span>
-        <span id="catalogStatusText">Sinkronisasi real-time dengan asetkode.blogspot.com...</span>
+        <span id="catalogStatusText">Katalog bersih — Produk #1 segera dirilis</span>
       </div>
       <div style="display:flex; align-items:center; gap:8px;">
         <label for="sortSelect" style="font-size:0.82rem; color:var(--text-secondary);">Urutkan:</label>
