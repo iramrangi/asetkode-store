@@ -1649,8 +1649,6 @@ function renderProductsGrid() {
         <article class="product-card" data-id="${p.id}">
           <div class="card-thumb">
             <img src="${smThumb}" srcset="${smThumb} 480w, ${lgThumb} 960w" sizes="(max-width: 640px) 46vw, 320px" alt="${disp.title}" width="480" height="300" loading="${idx < 2 ? 'eager' : 'lazy'}" decoding="async" />
-            <button type="button" class="save-heart-btn ${isSaved ? 'saved' : ''}" data-act="toggle-wishlist" data-id="${p.id}" title="${disp.isEn ? 'Save product' : 'Simpan produk'}" aria-label="${disp.isEn ? 'Save product' : 'Simpan produk'}">${isSaved ? '♥' : '♡'}</button>
-            ${disc > 0 ? `<span class="discount-pill">${disp.isEn ? 'SAVE' : 'HEMAT'} ${disc}%</span>` : ''}
             <div class="card-hover-overlay">
               <button type="button" class="overlay-btn primary" data-act="open-demo" data-id="${p.id}">
                 Live Demo
@@ -1664,7 +1662,10 @@ function renderProductsGrid() {
           <div class="card-body">
             <div class="card-eyebrow">
               <span>${primaryCat}</span>
-              <span class="card-ver-tag">${shortVer}</span>
+              <span class="card-eyebrow-meta">
+                <span class="card-ver-tag">${shortVer}</span>
+                <button type="button" class="save-heart-btn ${isSaved ? 'saved' : ''}" data-act="toggle-wishlist" data-id="${p.id}" title="${disp.isEn ? 'Save product' : 'Simpan produk'}" aria-label="${disp.isEn ? 'Save product' : 'Simpan produk'}">${isSaved ? '♥' : '♡'}</button>
+              </span>
             </div>
             <h3 class="card-title"><button type="button" class="title-link-btn" data-act="open-detail" data-id="${p.id}">${disp.title}</button></h3>
             <p class="card-desc">${disp.summary}</p>
@@ -1675,6 +1676,7 @@ function renderProductsGrid() {
                 <div class="price-group">
                   <span class="price-current">${disp.price}</span>
                   ${disp.oldPrice ? `<span class="price-old">${disp.oldPrice}</span>` : ''}
+                  ${disc > 0 ? `<span class="price-disc-tag">-${disc}%</span>` : ''}
                 </div>
               </div>
 
@@ -1951,8 +1953,6 @@ function renderSpotlightSlide(animate = false) {
   if (sameProdExisting) {
     // Preserve SSR/loaded <img> node across ID<->EN switch so Chrome never discards the LCP element
     existingMedia.setAttribute('aria-label', `${cat}: Preview Live Demo ${disp.title}`);
-    const badgeEl = existingMedia.querySelector('.spotlight-media-badge');
-    if (badgeEl) badgeEl.textContent = cat;
     existingContent.innerHTML = contentInnerHtml;
     return;
   }
@@ -1963,7 +1963,6 @@ function renderSpotlightSlide(animate = false) {
   slideEl.innerHTML = `
     <button type="button" class="spotlight-media" data-act="open-demo" data-id="${p.id}" aria-label="${cat}: Preview Live Demo ${disp.title}">
       <img src="${resolveSmallThumbUrl(p.thumbnailUrl)}" srcset="${resolveSmallThumbUrl(p.thumbnailUrl)} 480w, ${resolveStoreAssetUrl(p.thumbnailUrl)} 960w" sizes="(max-width: 640px) 92vw, 560px" alt="${disp.title}" width="480" height="300" loading="eager" fetchpriority="high" decoding="async" />
-      <span class="spotlight-media-badge">${cat}</span>
     </button>
     <div class="spotlight-content">${contentInnerHtml}</div>
   `;
@@ -3121,7 +3120,7 @@ function applyStorefrontLocaleUI() {
   if (faqQs[1]) setLocalizedInner(faqQs[1], isEn, 'Can non-developers run these web apps easily?');
   if (faqAs[1]) setLocalizedInner(faqAs[1], isEn, 'Absolutely. Flagship tools like POS Cashier, Invoice Pro, Laundry POS, and Booking Manager are Zero-Config browser apps that run offline or host free on Cloudflare Pages.');
   if (faqQs[2]) setLocalizedInner(faqQs[2], isEn, 'How do I pay in USD and receive my .ZIP files?');
-  if (faqAs[2]) setLocalizedInner(faqAs[2], isEn, 'Click <strong>Buy Now</strong> or checkout from your Cart. Pay securely via global checkout (Polar.sh / Card / PayPal) or email <strong data-order-email>dekamayooo@gmail.com</strong> — your <code>.ZIP</code> package is sent directly to your email.');
+  if (faqAs[2]) setLocalizedInner(faqAs[2], isEn, 'Click <strong>Buy</strong> or checkout from your Cart. Pay securely via global checkout (Polar.sh / Card / Apple Pay) — your <code>.ZIP</code> package is sent automatically to your email (support: <strong data-order-email>dekamayooo@gmail.com</strong>).');
   if (faqQs[3]) setLocalizedInner(faqQs[3], isEn, 'Are there any monthly or annual fees?');
   if (faqAs[3]) setLocalizedInner(faqAs[3], isEn, 'Never. You pay <strong>once</strong> for lifetime source code access and commercial usage rights.');
 
